@@ -1,7 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"cars-viewer/internal/server"
+	"log"
+	"net/http"
+)
 
 func main() {
-	fmt.Println("Hello, Cars Viewer!")
+	s := server.NewServer()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", s.HandleRequest)
+
+	log.Println("Server is running on http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", mux))
 }
