@@ -1,9 +1,39 @@
+{{ define "layout" }}
+
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Cars Viewer</title>
+        <title>CARS VIEWER</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <h1>Hello, Cars Viewer!</h1>
+        <header>
+            <a href="/"><h1>CARS VIEWER</h1></a>
+
+            <input type="checkbox" id="menu-toggle" />
+            <label for="menu-toggle" class="menu-button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav>
+                <a href="/models">MODELS</a>
+                <a href="/categories">CATEGORIES</a>
+                <a href="/manufacturers">MANUFACTURERS</a>
+            </nav>
+        </header>
+        <main>
+            <h1>TODO</h1>
+            <p>Add template here</p>
+        </main>
+        <footer>
+            <a href="https://gitea.kood.tech/natkim/viewer" >gitea</a>
+            <div>2006</div>
+        </footer>
     </body>
 </html>
+
+{{ end }}
