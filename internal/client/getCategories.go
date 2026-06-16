@@ -1,18 +1,14 @@
 package client
 
 import (
+	"cars-viewer/internal/data"
 	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
 )
 
-type Category struct {
-	ID   int    `json:"id"`
-	Name string `json:"name"`
-}
-
-func (c *Client) GetCategoryById(id int) (category Category, code int) {
+func (c *Client) GetCategoryById(id int) (category data.Category, code int) {
 	categoryURL := fmt.Sprintf("%scategories/%d", c.URL, id)
 
 	response, err := c.httpClient.Get(categoryURL)
@@ -36,7 +32,7 @@ func (c *Client) GetCategoryById(id int) (category Category, code int) {
 	return category, response.StatusCode
 }
 
-func (c *Client) GetCategories() (categories []Category, code int) {
+func (c *Client) GetCategories() (categories []data.Category, code int) {
 	categoriesURL := c.URL + "categories"
 
 	response, err := c.httpClient.Get(categoriesURL)

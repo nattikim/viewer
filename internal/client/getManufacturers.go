@@ -1,20 +1,14 @@
 package client
 
 import (
+	"cars-viewer/internal/data"
 	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
 )
 
-type Manufacturer struct {
-	ID           int    `json:"id"`
-	Name         string `json:"name"`
-	Country      string `json:"country"`
-	FoundingYear int    `json:"foundingYear"`
-}
-
-func (c *Client) GetManufacturerById(id int) (manufacturer Manufacturer, code int) {
+func (c *Client) GetManufacturerById(id int) (manufacturer data.Manufacturer, code int) {
 	manufacturerURL := fmt.Sprintf("%smanufacturers/%d", c.URL, id)
 
 	response, err := c.httpClient.Get(manufacturerURL)
@@ -38,7 +32,7 @@ func (c *Client) GetManufacturerById(id int) (manufacturer Manufacturer, code in
 	return manufacturer, response.StatusCode
 }
 
-func (c *Client) GetManufacturers() (manufacturers []Manufacturer, code int) {
+func (c *Client) GetManufacturers() (manufacturers []data.Manufacturer, code int) {
 	manufacturersURL := c.URL + "manufacturers"
 
 	response, err := c.httpClient.Get(manufacturersURL)
