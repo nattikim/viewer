@@ -1,23 +1,32 @@
 package data
 
-type Model struct {
-	ID             int    `json:"id"`
-	Year           int    `json:"year"`
-	Name           string `json:"name"`
-	Image          string `json:"image"`
-	Specifications Specs  `json:"specifications"`
-	ManufacturerId int    `json:"manufacturerId"`
-	CategoryId     int    `json:"categoryId"`
+type Data struct {
+	AllCars       []*Car
+	AllBrands     []*Brand
+	AllCategories []*Category
+	CarByID       map[int]*Car
+	BrandByID     map[int]*Brand
+	CategoryByID  map[int]*Category
+}
+
+type Car struct {
+	ID         int    `json:"id"`
+	Year       int    `json:"year"`
+	Name       string `json:"name"`
+	Image      string `json:"image"`
+	Specs      Specs  `json:"specifications"`
+	BrandID    int    `json:"manufacturerId"`
+	CategoryID int    `json:"categoryId"`
 }
 
 type Specs struct {
 	Engine       string `json:"engine"`
-	Transmission string `json:"transmission"`
 	Drivetrain   string `json:"drivetrain"`
+	Transmission string `json:"transmission"`
 	Horsepower   int    `json:"horsepower"`
 }
 
-type Manufacturer struct {
+type Brand struct {
 	ID           int    `json:"id"`
 	Name         string `json:"name"`
 	Country      string `json:"country"`

@@ -8,8 +8,8 @@ import (
 	"net/http"
 )
 
-func (c *Client) FetchModels() ([]data.Model, error) {
-	models, err := fetchData[data.Model](c.httpClient, c.modelsURL)
+func (c *Client) FetchModels() ([]data.Car, error) {
+	models, err := fetchData[data.Car](c.httpClient, c.modelsURL)
 	if err != nil {
 		return models, fmt.Errorf("%s: %w", c.modelsURL, err)
 	}
@@ -24,8 +24,8 @@ func (c *Client) FetchCategories() ([]data.Category, error) {
 	return categories, nil
 }
 
-func (c *Client) FetchManufacturers() ([]data.Manufacturer, error) {
-	manufacturers, err := fetchData[data.Manufacturer](c.httpClient, c.manufacturersURL)
+func (c *Client) FetchManufacturers() ([]data.Brand, error) {
+	manufacturers, err := fetchData[data.Brand](c.httpClient, c.manufacturersURL)
 	if err != nil {
 		return manufacturers, fmt.Errorf("%s: %w", c.manufacturersURL, err)
 	}
