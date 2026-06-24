@@ -1,3 +1,16 @@
+@font-face {
+    font-family: "Header";
+    src: url("/static/font/Orbitron-Regular.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Text-Primary";
+    src: url("/static/font/Rajdhani-Light.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Text-Secondary";
+    src: url("/static/font/ShareTechMono-Regular.ttf") format("truetype");
+}
+
 :root {
     --spacing: 1.5rem;
 
