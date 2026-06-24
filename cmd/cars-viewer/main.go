@@ -7,10 +7,32 @@ import (
 )
 
 func main() {
-	s := server.NewServer()
+	s, err := server.NewServer()
+	if err != nil {
+		log.Fatal("Failed to initialize server:", err)
+	}
+
+	err = s.LoadData()
+	if err != nil {
+		log.Fatal("Failed to initialize data:", err)
+	}
+
+	go s.UpdateData()
+
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("/", s.HandleRequest)
+	// mux.HandleFunc("GET /", s.HandleHome)
+	// mux.HandleFunc("GET /fav", s.HandleFav)
+
+	// mux.HandleFunc("GET /cars", s.HandleCars)
+	// mux.HandleFunc("GET /cars/{id}", s.HandleCar)
+
+	// mux.HandleFunc("GET /brands/", s.HandleBrands)
+	// mux.HandleFunc("GET /brands/{id}", s.HandleBrand)
+
+	// mux.HandleFunc("GET /categories/", s.HandleCategories)
+	// mux.HandleFunc("GET /categories/{id}", s.HandleCategory)
+
 	mux.Handle("GET /static/", http.FileServer(http.Dir("internal/ui")))
 
 	log.Println("Server is running on http://localhost:8080")
