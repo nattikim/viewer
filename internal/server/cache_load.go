@@ -2,7 +2,7 @@ package server
 
 import "cars-viewer/internal/data"
 
-func (s *Server) LoadData() error {
+func (s *Server) LoadCache() error {
 	var allData data.Data
 	errChan := make(chan error, 3)
 

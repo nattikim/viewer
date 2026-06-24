@@ -12,12 +12,12 @@ func main() {
 		log.Fatal("Failed to initialize server:", err)
 	}
 
-	err = s.LoadData()
+	err = s.LoadCache()
 	if err != nil {
 		log.Fatal("Failed to initialize data:", err)
 	}
 
-	go s.UpdateData()
+	go s.UpdateCache()
 
 	mux := http.NewServeMux()
 

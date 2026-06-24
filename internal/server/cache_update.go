@@ -5,10 +5,10 @@ import (
 	"time"
 )
 
-func (s *Server) UpdateData() {
+func (s *Server) UpdateCache() {
 	ticker := time.NewTicker(30 * time.Minute)
 	for range ticker.C {
-		if err := s.LoadData(); err != nil {
+		if err := s.LoadCache(); err != nil {
 			log.Println("Background cache update failed:", err)
 		}
 	}
