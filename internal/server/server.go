@@ -1,18 +1,33 @@
 package server
 
 import (
-	"log"
-	"net/http"
+	"cars-viewer/internal/client"
+	"cars-viewer/internal/data"
+	"html/template"
+	"sync"
 )
 
 type Server struct {
-	StatusCode int
+	cache    data.Data
+	mutex    sync.RWMutex
+	carsAPI  *client.Client
+	template map[string]*template.Template
 }
 
-func NewServer() *Server {
-	return &Server{StatusCode: http.StatusOK}
-}
+func NewServer() (*Server, error) {
+	templateNames := []string{"home", "error"}
+	tmpl := make(map[string]*template.Template)
+	var err error
 
-func (s *Server) HandleRequest(w http.ResponseWriter, r *http.Request) {
-	log.Printf("Request: %s %s\n", r.Method, r.URL)
+	for _, name := range templateNames {
+		tmpl[name], err = template.ParseFiles(
+			"internal/ui/template/layout.gohtml",
+			"internal/ui/template/"+name+".gohtml",
+		)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	return &Server{carsAPI: client.NewClient(), template: tmpl}, nil
 }
