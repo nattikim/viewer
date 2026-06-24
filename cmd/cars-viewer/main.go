@@ -21,7 +21,7 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	// mux.HandleFunc("GET /", s.HandleHome)
+	mux.HandleFunc("GET /", s.HandleHome)
 	// mux.HandleFunc("GET /fav", s.HandleFav)
 
 	// mux.HandleFunc("GET /cars", s.HandleCars)
