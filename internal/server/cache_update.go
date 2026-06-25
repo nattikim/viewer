@@ -10,6 +10,8 @@ func (s *Server) UpdateCache() {
 	for range ticker.C {
 		if err := s.LoadCache(); err != nil {
 			log.Println("Background cache update failed:", err)
+		} else {
+			log.Println("Background cache updated successfully")
 		}
 	}
 }

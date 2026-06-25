@@ -14,7 +14,7 @@ func main() {
 
 	err = s.LoadCache()
 	if err != nil {
-		log.Fatal("Failed to initialize data:", err)
+		log.Fatal("Failed to load data:", err)
 	}
 
 	go s.UpdateCache()
