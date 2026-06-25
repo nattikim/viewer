@@ -1,0 +1,25 @@
+main.cars .grid {
+    color: var(--accent-primary-color);
+}
+
+main.cars .card.image {
+    width: 24rem;
+}
+
+main.cars .card.image figure figcaption {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing);
+
+    background-color: rgb(28, 28, 30, 77%);
+}
+
+main.cars .card.image figure figcaption p {
+    font-family: "TExt-Secondary", monospace;
+    color: var(--accent-primary-color);
+    padding-top: 5px;
+}
+
+main.cars .card.image figure figcaption:hover {
+    background-color: rgb(28, 28, 30, 50%);
+}

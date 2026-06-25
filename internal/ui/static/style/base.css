@@ -52,10 +52,6 @@ body {
     font-family: "Text-Primary", sans-serif;
 }
 
-a:hover {
-    color: var(--text-primary-color);
-}
-
 /* ================================ HEADER AND NAV ================================ */
 
 header {
@@ -150,17 +146,7 @@ main .hero p {
     font-size: 1.3rem;
 }
 
-main .list {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    height: 100%;
-    width: 100%;
-    gap: var(--spacing);
-}
-
-main article {
+main .grid {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -268,6 +254,10 @@ footer {
 }
 footer a {
     color: var(--gray);
+}
+
+footer a:hover {
+    color: var(--text-primary-color);
 }
 
 footer .container {

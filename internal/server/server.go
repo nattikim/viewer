@@ -15,7 +15,7 @@ type Server struct {
 }
 
 func NewServer() (*Server, error) {
-	templateNames := []string{"home", "error", "car"}
+	templateNames := []string{"home", "error", "car", "cars"}
 	tmpl := make(map[string]*template.Template)
 	var err error
 

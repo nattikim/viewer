@@ -1,0 +1,24 @@
+{{define "main"}}
+
+<main class="cars">
+    <hgroup class="hero">
+        <h2 class="title">ALL CARS</h2>
+        <p>Explore the full lineup of vehicles.</p>
+    </hgroup>
+
+    <section class="grid">
+        {{range $car := .Data.AllCars}}
+        <a href="/cars/{{$car.ID}}" class="card image">
+            <figure>
+                <figcaption>
+                    <h3 class="car">{{$car.Name}}</h3>
+                    <p>{{$car.Year}}</p>
+                </figcaption>
+                <img loading="lazy" src="{{$car.Image}}" alt="{{$car.Name}}" />
+            </figure>
+        </a>
+        {{end}}
+    </section>
+</main>
+
+{{end}}
