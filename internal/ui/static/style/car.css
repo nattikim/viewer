@@ -1,0 +1,28 @@
+main.car .card.image {
+    flex: 2;
+}
+
+main.car .card.specs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    padding: var(--spacing) var(--spacing) 70px var(--spacing);
+}
+
+main.car .card.specs dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0.5rem;
+}
+
+main.car .card.specs dt {
+    font-family: "Text-Secondary", monospace;
+    color: var(--text-secondary-color);
+    border-bottom: var(--line-weight) solid var(--text-secondary-color);
+}
+
+main.car .card.specs dd {
+    margin: 0;
+    font-size: 1.3rem;
+}

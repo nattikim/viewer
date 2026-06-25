@@ -1,0 +1,71 @@
+{{define "main"}}
+
+<main class="car">
+    <hgroup class="hero">
+        <h2 class="title">Car specs</h2>
+        <p>Review technical specifications and standard features of the car.</p>
+    </hgroup>
+
+    <article>
+        <section class="card image">
+            <figure>
+                <img loading="lazy" src="{{.Car.Image}}" alt="{{.Car.Name}}" />
+            </figure>
+        </section>
+
+        <section class="card specs">
+            <h3>{{.Car.Name}}</h3>
+
+            <dl>
+                <dt>year</dt>
+                <dd>{{.Car.Year }}</dd>
+
+                <dt>brand</dt>
+                <dd>{{.Brand.Name }}</dd>
+
+                <dt>category</dt>
+                <dd>{{.Category.Name}}</dd>
+
+                <dt>horsepower</dt>
+                <dd>{{.Car.Specs.Horsepower}}</dd>
+
+                <dt>engine</dt>
+                <dd>{{.Car.Specs.Engine}}</dd>
+
+                <dt>transmission</dt>
+                <dd>{{.Car.Specs.Transmission}}</dd>
+            </dl>
+
+            <div class="buttons">
+                <!-- TODO: Compare feature -->
+                <button title="Compare">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                    >
+                        <path
+                            d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"
+                        />
+                    </svg>
+                </button>
+                <!-- TODO: Fav feature -->
+                <button title="Fav">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                    >
+                        <path
+                            d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm-43 59 45-192-149-129 196-17 77-181 77 181 196 17-149 129 45 192-169-102-169 102Zm169-242Z"
+                        />
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </article>
+</main>
+
+{{end}}

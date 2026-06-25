@@ -25,7 +25,7 @@ func main() {
 	// mux.HandleFunc("GET /fav", s.HandleFav)
 
 	// mux.HandleFunc("GET /cars", s.HandleCars)
-	// mux.HandleFunc("GET /cars/{id}", s.HandleCar)
+	mux.HandleFunc("GET /cars/{id}", s.HandleCar)
 
 	// mux.HandleFunc("GET /brands/", s.HandleBrands)
 	// mux.HandleFunc("GET /brands/{id}", s.HandleBrand)

@@ -1,0 +1,49 @@
+package server
+
+import (
+	"cars-viewer/internal/data"
+	"net/http"
+	"strconv"
+)
+
+func (s *Server) HandleCar(w http.ResponseWriter, r *http.Request) {
+	value := r.PathValue("id")
+	id, err := strconv.Atoi(value)
+	if err != nil {
+		s.RenderPage(w, "error", data.PageStatus{
+			StatusCode: http.StatusBadRequest,
+			StatusText: "Invalid car ID format",
+		})
+		return
+	}
+
+	s.mutex.RLock()
+	car, ok := s.cache.CarByID[id]
+	if !ok {
+		s.RenderPage(w, "error", data.PageStatus{
+			StatusCode: http.StatusNotFound,
+			StatusText: "Car not found",
+		})
+		return
+	}
+	brand := s.cache.BrandByID[car.BrandID]
+	category := s.cache.CategoryByID[car.CategoryID]
+	s.mutex.RUnlock()
+
+	d := struct {
+		data.PageStatus
+		Car      *data.Car
+		Brand    *data.Brand
+		Category *data.Category
+	}{
+		PageStatus: data.PageStatus{
+			StatusCode: http.StatusOK,
+			StatusText: http.StatusText(http.StatusOK),
+		},
+		Car:      car,
+		Brand:    brand,
+		Category: category,
+	}
+
+	s.RenderPage(w, "car", d)
+}
