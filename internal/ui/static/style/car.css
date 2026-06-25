@@ -1,13 +1,12 @@
 main.car .card.image {
-    flex: 2;
+    flex: 1;
 }
 
 main.car .card.specs {
-    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
-    padding: var(--spacing) var(--spacing) 70px var(--spacing);
+    padding: var(--spacing) var(--spacing) 90px var(--spacing);
 }
 
 main.car .card.specs dl {
@@ -25,4 +24,11 @@ main.car .card.specs dt {
 main.car .card.specs dd {
     margin: 0;
     font-size: 1.3rem;
+}
+
+/* =================================== TABLET =================================== */
+@media (max-width: 768px) {
+    main.car .card.specs {
+        width: 100%;
+    }
 }

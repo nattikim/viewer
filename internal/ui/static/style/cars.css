@@ -3,7 +3,8 @@ main.cars .grid {
 }
 
 main.cars .card.image {
-    width: 24rem;
+    flex: 1;
+    min-width: 20rem;
 }
 
 main.cars .card.image figure figcaption {
