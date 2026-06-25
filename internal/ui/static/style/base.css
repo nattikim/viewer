@@ -1,0 +1,343 @@
+@font-face {
+    font-family: "Header";
+    src: url("/static/font/Orbitron-Regular.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Text-Primary";
+    src: url("/static/font/Rajdhani-Light.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Text-Secondary";
+    src: url("/static/font/ShareTechMono-Regular.ttf") format("truetype");
+}
+
+:root {
+    --spacing: 1.5rem;
+    --line-weight: 0.3px;
+
+    --view-width: 80vw;
+    --max-view-width: 1200px;
+
+    --bg-primary-color: #121212;
+    --bg-secondary-color: #1c1c1e;
+
+    --accent-primary-color: #facc15;
+    --accent-secondary-color: #f97316;
+
+    --text-primary-color: #e4e4e7;
+    --text-secondary-color: #9c9c9c;
+
+    --white: #fff;
+    --black: #000;
+    --gray: #47474d;
+    --red: #fd1713;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-width: 100vw;
+
+    color: var(--text-primary-color);
+    background-color: var(--bg-primary-color);
+
+    font-family: "Text-Primary", sans-serif;
+}
+
+a:hover {
+    color: var(--text-primary-color);
+}
+
+/* ================================ HEADER AND NAV ================================ */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    padding: var(--spacing);
+
+    color: var(--text-secondary-color);
+    background-color: rgb(28, 28, 30, 70%);
+}
+
+header .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    width: var(--view-width);
+    max-width: var(--max-view-width);
+}
+
+header #menu-toggle {
+    display: none;
+}
+header .menu-button {
+    display: none;
+}
+
+header nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--spacing);
+    align-items: center;
+
+    font-size: 1.7rem;
+}
+
+header a {
+    text-decoration: none;
+    color: var(--text-secondary-color);
+}
+header a:hover {
+    color: var(--text-primary-color);
+}
+
+header h1 {
+    font-family: "Header", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+}
+
+/* ==================================== MAIN ==================================== */
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    padding: var(--spacing) 0;
+    width: var(--view-width);
+    max-width: var(--max-view-width);
+}
+
+main h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+
+main h3 {
+    font-size: 1.7rem;
+}
+
+main .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+
+    padding: var(--spacing) 0;
+    margin-bottom: var(--spacing);
+    border-bottom: var(--line-weight) solid var(--text-secondary-color);
+    border-top: var(--line-weight) solid var(--text-secondary-color);
+
+    color: var(--text-secondary-color);
+}
+
+main .hero p {
+    font-size: 1.3rem;
+}
+
+main .list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    gap: var(--spacing);
+}
+
+main article {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    gap: var(--spacing);
+}
+
+main .card {
+    overflow: hidden;
+    position: relative;
+
+    background-color: var(--bg-secondary-color);
+}
+
+main .card h3 {
+    color: var(--accent-primary-color);
+    font-family: "Header", sans-serif;
+}
+
+main .card .buttons {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing);
+
+    margin: var(--spacing);
+}
+
+button {
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: inherit;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 3px;
+
+    border: var(--line-weight) solid var(--text-secondary-color);
+    border-radius: var(--spacing);
+
+    color: var(--text-secondary-color);
+}
+
+button:hover {
+    color: var(--text-sprimary-color);
+    border-color: var(--text-primary-color);
+}
+
+button svg {
+    width: 100%;
+    height: 100%;
+
+    fill: currentColor;
+}
+
+main .card.image {
+    display: flex;
+    align-items: center;
+    aspect-ratio: 16 / 9;
+}
+
+main .card.image figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+main .card.image figure {
+    width: 100%;
+    height: 100%;
+}
+
+main .card.image figure figcaption {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+main .card.image figure {
+    width: 100%;
+    height: 100%;
+}
+
+/* =================================== FOOTER =================================== */
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    width: 100vw;
+
+    color: var(--gray);
+    background-color: var(--black);
+
+    font-family: "Text-Secondary", monospace;
+}
+footer a {
+    color: var(--gray);
+}
+
+footer .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: var(--view-width);
+    max-width: var(--max-view-width);
+    padding: var(--spacing) 0;
+}
+
+/* =================================== TABLET =================================== */
+@media (max-width: 768px) {
+    /* ============================ HAMBURGER MENU ============================== */
+
+    header .menu-button {
+        z-index: 101;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 20px;
+        margin-right: 1.5rem;
+    }
+    header .menu-button span {
+        width: 100%;
+        height: 3px;
+        background-color: var(--text-secondary-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-origin: center;
+    }
+    header nav {
+        z-index: 100;
+        display: none;
+        position: absolute;
+        flex-direction: column;
+        top: 75px;
+        left: 0;
+        right: 0;
+
+        gap: 0;
+    }
+    header nav a {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1.5px solid var(--black);
+        line-height: 60px;
+        padding: 0;
+
+        background-color: var(--bg-secondary-color);
+    }
+
+    header #menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    header #menu-toggle:checked ~ .menu-button span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+    header #menu-toggle:checked ~ .menu-button span:nth-child(2) {
+        opacity: 0;
+        transform: scale(0);
+    }
+    header #menu-toggle:checked ~ .menu-button span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+}
+
+/* =================================== PHONE ==================================== */
+
+@media (max-width: 480px) {
+}
