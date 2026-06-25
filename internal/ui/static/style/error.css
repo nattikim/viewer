@@ -1,0 +1,27 @@
+main.error {
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+
+    margin-top: auto;
+
+    color: var(--gray);
+}
+
+main.error .code {
+    padding: 0;
+    margin: 0;
+    font-family: "Header";
+    font-size: 7rem;
+
+    text-transform: uppercase;
+}
+
+main.error .msg {
+    padding: 0;
+    margin: 0;
+    font-family: "Text-Primary";
+    text-transform: lowercase;
+
+    font-size: 2rem;
+}
