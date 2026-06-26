@@ -30,14 +30,16 @@ func BuildBrandData(brands []Brand) ([]*Brand, map[int]*Brand) {
 }
 
 func BuildCategoryData(categories []Category) ([]*Category, map[int]*Category) {
-	categoryMap := make(map[int]*Category, len(categories))
-	categoryList := make([]*Category, 0, len(categories))
+	categoryMap := make(map[int]*Category)
+	categoryList := make([]*Category, 0)
 
 	for i := range categories {
 		ptr := &categories[i]
-
-		categoryMap[ptr.ID] = ptr
-		categoryList = append(categoryList, ptr)
+		// Deduplication check
+		if _, exists := categoryMap[ptr.ID]; !exists {
+			categoryMap[ptr.ID] = ptr
+			categoryList = append(categoryList, ptr)
+		}
 	}
 
 	return categoryList, categoryMap

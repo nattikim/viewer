@@ -27,6 +27,9 @@ func main() {
 	mux.HandleFunc("GET /cars", s.HandleCars)
 	mux.HandleFunc("GET /cars/{id}", s.HandleCar)
 
+	// NEW: Add the comparison route here
+	mux.HandleFunc("GET /compare", s.HandleCompare)
+
 	// mux.HandleFunc("GET /brands/", s.HandleBrands)
 	// mux.HandleFunc("GET /brands/{id}", s.HandleBrand)
 
