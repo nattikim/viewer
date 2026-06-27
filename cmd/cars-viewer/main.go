@@ -22,19 +22,12 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /", s.HandleHome)
-	// mux.HandleFunc("GET /fav", s.HandleFav)
 
 	mux.HandleFunc("GET /cars", s.HandleCars)
 	mux.HandleFunc("GET /cars/{id}", s.HandleCar)
 
-	// NEW: Add the comparison route here
 	mux.HandleFunc("GET /compare", s.HandleCompare)
-
-	// mux.HandleFunc("GET /brands/", s.HandleBrands)
-	// mux.HandleFunc("GET /brands/{id}", s.HandleBrand)
-
-	// mux.HandleFunc("GET /categories/", s.HandleCategories)
-	// mux.HandleFunc("GET /categories/{id}", s.HandleCategory)
+	// mux.HandleFunc("GET /favorites", s.HandleFavorites)
 
 	mux.Handle("GET /static/", http.FileServer(http.Dir("internal/ui")))
 
