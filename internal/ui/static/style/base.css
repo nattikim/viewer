@@ -13,19 +13,21 @@
 
 :root {
     --spacing: 1.5rem;
-    --line-weight: 0.3px;
+    --line-weight: 1px;
 
     --view-width: 80vw;
     --max-view-width: 1200px;
 
-    --bg-primary-color: #121212;
-    --bg-secondary-color: #1c1c1e;
+    /* Light Theme Palette Configuration */
+    --bg-primary-color: #F8F9FA;      /* Crisp Light Grey background */
+    --bg-secondary-color: #FFFFFF;    /* Clean White for structural cards/header */
 
-    --accent-primary-color: #facc15;
-    --accent-secondary-color: #f97316;
+    --accent-primary-color: #0066CC;  /* Modern High-contrast Electric Blue */
+    --accent-secondary-color: #FF5722; /* Warning/Action Sunset Orange */
 
-    --text-primary-color: #e4e4e7;
-    --text-secondary-color: #9c9c9c;
+    --text-primary-color: #1A1E24;    /* High-contrast Deep Carbon Gray/Black */
+    --text-secondary-color: #555555;  /* Muted Slate Grey for secondary tags */
+    --highlight-color: #E8F0FE;       /* Ice Blue for structural hover highlights */
 
     --white: #fff;
     --black: #000;
@@ -34,7 +36,7 @@
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Crucial to keep dimensions accurate with spacing/gaps */
     margin: 0;
     padding: 0;
 }
@@ -45,10 +47,8 @@ body {
     align-items: center;
     min-height: 100vh;
     min-width: 100vw;
-
     color: var(--text-primary-color);
     background-color: var(--bg-primary-color);
-
     font-family: "Text-Primary", sans-serif;
 }
 
@@ -63,9 +63,9 @@ header {
     align-items: center;
     width: 100vw;
     padding: var(--spacing);
-
-    color: var(--text-secondary-color);
-    background-color: rgb(28, 28, 30, 70%);
+    color: var(--text-primary-color);
+    background-color: var(--bg-secondary-color);
+    border-bottom: var(--line-weight) solid #E0E0E0;
 }
 
 header .container {
@@ -73,7 +73,6 @@ header .container {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-
     width: var(--view-width);
     max-width: var(--max-view-width);
 }
@@ -91,25 +90,60 @@ header nav {
     justify-content: space-between;
     gap: var(--spacing);
     align-items: center;
-
-    font-size: 1.7rem;
+    font-size: 1.4rem;
 }
 
 header a {
     text-decoration: none;
-    color: var(--text-secondary-color);
+    color: var(--text-primary-color);
+    font-weight: 600;
 }
 header a:hover {
-    color: var(--text-primary-color);
+    color: var(--accent-primary-color);
 }
 
 header h1 {
     font-family: "Header", sans-serif;
     text-transform: uppercase;
     font-size: 1.7rem;
+    color: var(--text-primary-color);
 }
 
 /* ==================================== MAIN ==================================== */
+
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr) auto;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    align-items: center;
+}
+
+.filter-form select,
+.filter-form input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    background: var(--bg-secondary-color);
+}
+
+.filter-btn {
+    background-color: var(--accent-primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+    height: 40px;
+}
+
+.filter-btn:hover {
+    background-color: #3399FF;
+    color: white;
+}
 
 main {
     display: flex;
@@ -132,26 +166,22 @@ main h3 {
 main .hero {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing);
-
+    gap: 0.5rem;
     padding: var(--spacing) 0;
     margin-bottom: var(--spacing);
-    border-bottom: var(--line-weight) solid var(--text-secondary-color);
-    border-top: var(--line-weight) solid var(--text-secondary-color);
-
+    border-bottom: var(--line-weight) solid #E0E0E0;
     color: var(--text-secondary-color);
 }
 
 main .hero p {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
 }
 
 main .grid {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
-    height: 100%;
+    justify-content: flex-start;
     width: 100%;
     gap: var(--spacing);
 }
@@ -159,52 +189,42 @@ main .grid {
 main .card {
     overflow: hidden;
     position: relative;
-
     background-color: var(--bg-secondary-color);
+    border: var(--line-weight) solid #E0E0E0;
+    border-radius: 6px;
 }
 
-main .card h3 {
-    color: var(--accent-primary-color);
-    font-family: "Header", sans-serif;
-}
-
+/* GLOBAL IMAGE COMPONENT NORMALIZATION:
+   Prevents raw images from collapsing into 1x1 pixels or exploding card sizes */
 main .card.image {
-    display: flex;
-    align-items: center;
+    display: block;
+    position: relative;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+main .card.image figure {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative;
 }
 
 main .card.image figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-main .card.image figure {
-    width: 100%;
-    height: 100%;
-}
-
-main .card.image figure figcaption {
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-main .card.image figure {
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Crops image cleanly within aspect-ratio bounds */
+    display: block;
 }
 
 main .card .buttons {
     position: absolute;
     bottom: 0;
     right: 0;
-
     display: flex;
     flex-direction: row;
     gap: var(--spacing);
-
     margin: var(--spacing);
 }
 
@@ -214,28 +234,207 @@ button {
     font: inherit;
     cursor: pointer;
     outline: inherit;
-
     width: 50px;
     height: 50px;
-
     padding: 3px;
-
     border: var(--line-weight) solid var(--text-secondary-color);
     border-radius: var(--spacing);
-
     color: var(--text-secondary-color);
 }
 
 button:hover {
-    color: var(--text-sprimary-color);
-    border-color: var(--text-primary-color);
+    color: var(--accent-primary-color);
+    border-color: var(--accent-primary-color);
 }
 
 button svg {
     width: 100%;
     height: 100%;
-
     fill: currentColor;
+}
+
+/* ============================ 3-COLUMN IMAGE CARDS LAYOUT ============================ */
+
+/* STRICT CONSTRAINT: Anchors every item to 1/3 of the row space across the main cars list
+   AND the home recommendations view, accounting for spacing layout gaps */
+main.cars .grid .card.image,
+main .grid .card.image {
+    width: calc((100% - (var(--spacing) * 2)) / 3);
+    max-width: calc((100% - (var(--spacing) * 2)) / 3);
+    flex: 0 0 calc((100% - (var(--spacing) * 2)) / 3);
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .card.image figure figcaption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing);
+    /* Made colorful: semi-transparent high-quality ice blue tint gradient overlay */
+    background: linear-gradient(180deg, rgba(232, 240, 254, 0.6) 0%, rgba(232, 240, 254, 0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: all 0.25s ease;
+    z-index: 2;
+}
+
+main .card.image figure figcaption h3.car {
+    color: var(--accent-primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+    font-family: "Header", sans-serif;
+}
+
+main .card.image figure figcaption p {
+    font-family: "Text-Secondary", monospace;
+    color: var(--text-primary-color);
+    font-size: 1.1rem;
+}
+
+/* HOVER FEEDBACK EFFECT: Darkens the caption backdrop drastically and elevates the card depth */
+main .grid .card.image:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+main .grid .card.image:hover figure figcaption {
+    background: linear-gradient(180deg, rgba(26, 30, 36, 0.7) 0%, rgba(26, 30, 36, 0.9) 100%);
+}
+
+main .grid .card.image:hover figure figcaption h3.car {
+    color: #3399FF; /* Brighter legible variant against the darker background */
+}
+
+main .grid .card.image:hover figure figcaption p {
+    color: #E8F0FE; /* Crisp contrast color for text label descriptors */
+}
+
+/* ===================== SINGLE CAR SPECIFICATION PROFILE DETAILS SHEET ===================== */
+
+main.car .grid {
+    align-items: flex-start;
+}
+
+/* Split Ratio - 55% Media Showcase Area / 45% Specifications Table Block */
+main.car .grid .card.image {
+    flex: 0 0 calc(55% - (var(--spacing) / 2)) !important;
+    width: calc(55% - (var(--spacing) / 2)) !important;
+    max-width: 55% !important;
+    min-width: 0; /* Anti-collapse baseline anchor */
+}
+
+main.car .grid .card.specs {
+    flex: 0 0 calc(45% - (var(--spacing) / 2)) !important;
+    width: calc(45% - (var(--spacing) / 2)) !important;
+    max-width: 45% !important;
+    min-width: 0; /* Defends against structural image squeezing layout anomalies */
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    padding: var(--spacing);
+    background-color: var(--bg-secondary-color);
+    border: var(--line-weight) solid #E0E0E0;
+    border-radius: 6px;
+    position: relative;
+}
+
+main.car .card.specs h3 {
+    color: var(--accent-primary-color);
+    font-family: "Header", sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+main.car .card.specs dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0.8rem;
+    margin-bottom: 4rem; /* Safe margins allocation for absolute buttons controls overlay */
+}
+
+main.car .card.specs dt {
+    font-family: "Text-Secondary", monospace;
+    color: var(--text-secondary-color);
+    border-bottom: var(--line-weight) solid #E0E0E0;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding-bottom: 2px;
+}
+
+main.car .card.specs dd {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-primary-color);
+    font-weight: 500;
+}
+
+main.car .card.specs .buttons {
+    position: absolute;
+    bottom: var(--spacing);
+    right: var(--spacing);
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+main.cars form select, main.cars form input {
+    padding: 0.8rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    background: var(--bg-secondary-color);
+}
+
+/* =============================== COMPARISON MATRICES =============================== */
+
+table.compare {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: var(--spacing); /* Generates spacious extra margins across columns for ultimate readability */
+    margin-top: 1rem;
+}
+
+table.compare th {
+    background-color: var(--bg-secondary-color);
+    color: var(--text-primary-color);
+    border: var(--line-weight) solid #E0E0E0;
+    border-radius: 6px;
+    padding: 1.5rem !important; /* Larger structural car box columns layout area padding */
+    font-family: "Header", sans-serif;
+    font-size: 1.3rem !important; /* Increased font sizing baseline configuration */
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+table.compare th:first-child {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: left;
+    font-size: 1.1rem !important;
+}
+
+table.compare td {
+    padding: 1.25rem 1.5rem !important; /* High breathing space vertical separation margins */
+    background-color: var(--bg-secondary-color);
+    border: var(--line-weight) solid #E0E0E0;
+    border-radius: 6px;
+    font-size: 1.2rem !important; /* Increased dimension variables text scale */
+    text-align: center;
+}
+
+table.compare td:first-child {
+    font-family: "Text-Secondary", monospace;
+    color: var(--text-secondary-color);
+    text-transform: uppercase;
+    text-align: left;
+    background-color: transparent;
+    border: none;
+    font-size: 1rem !important;
 }
 
 /* =================================== FOOTER =================================== */
@@ -246,20 +445,18 @@ footer {
     align-items: center;
     margin-top: auto;
     width: 100vw;
-
-    color: var(--gray);
-    background-color: var(--black);
-
+    color: var(--text-secondary-color);
+    background-color: var(--bg-secondary-color);
+    border-top: var(--line-weight) solid #E0E0E0;
     font-family: "Text-Secondary", monospace;
 }
 footer a {
-    color: var(--gray);
+    color: var(--text-secondary-color);
+    text-decoration: none;
 }
-
 footer a:hover {
-    color: var(--text-primary-color);
+    color: var(--accent-primary-color);
 }
-
 footer .container {
     display: flex;
     flex-direction: row;
@@ -270,10 +467,23 @@ footer .container {
     padding: var(--spacing) 0;
 }
 
-/* =================================== TABLET =================================== */
-@media (max-width: 768px) {
-    /* ============================ HAMBURGER MENU ============================== */
+/* ============================= RESPONSIVE ADAPTERS ============================= */
+@media (max-width: 1024px) {
+    .filter-form {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
 
+@media (max-width: 900px) {
+    main.cars .grid .card.image,
+    main .grid .card.image {
+        width: calc((100% - var(--spacing)) / 2) !important;
+        max-width: calc((100% - var(--spacing)) / 2) !important;
+        flex: 0 0 calc((100% - var(--spacing)) / 2) !important;
+    }
+}
+
+@media (max-width: 768px) {
     header .menu-button {
         z-index: 101;
         display: flex;
@@ -285,7 +495,7 @@ footer .container {
     header .menu-button span {
         width: 100%;
         height: 3px;
-        background-color: var(--text-secondary-color);
+        background-color: var(--text-primary-color);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transform-origin: center;
     }
@@ -297,36 +507,37 @@ footer .container {
         top: 75px;
         left: 0;
         right: 0;
-
         gap: 0;
     }
     header nav a {
         width: 100%;
         text-align: center;
-        border-bottom: 1.5px solid var(--black);
+        border-bottom: 1.5px solid #E0E0E0;
         line-height: 60px;
         padding: 0;
-
         background-color: var(--bg-secondary-color);
     }
-
     header #menu-toggle:checked ~ nav {
         display: flex;
     }
 
-    header #menu-toggle:checked ~ .menu-button span:nth-child(1) {
-        transform: translateY(8.5px) rotate(45deg);
-    }
-    header #menu-toggle:checked ~ .menu-button span:nth-child(2) {
-        opacity: 0;
-        transform: scale(0);
-    }
-    header #menu-toggle:checked ~ .menu-button span:nth-child(3) {
-        transform: translateY(-8.5px) rotate(-45deg);
+    main.car .grid .card.image,
+    main.car .grid .card.specs {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 }
 
-/* =================================== PHONE ==================================== */
+@media (max-width: 600px) {
+    main.cars .grid .card.image,
+    main .grid .card.image {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
 
-@media (max-width: 480px) {
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
 }
