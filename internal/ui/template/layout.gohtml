@@ -1,68 +1,81 @@
 {{define "layout"}}
 
-<!DOCTYPE html>
-<html>
+    <!DOCTYPE html>
+    <html>
     <head>
         <title>CARS VIEWER</title>
-
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-        <link
-            rel="preload"
-            href="/static/font/ShareTechMono-Regular.ttf"
-            as="font"
-            type="font/ttf"
-            crossorigin
-        />
-        <link
-            rel="preload"
-            href="/static/font/Orbitron-Regular.ttf"
-            as="font"
-            type="font/ttf"
-            crossorigin
-        />
-        <link
-            rel="preload"
-            href="/static/font/Rajdhani-Light.ttf"
-            as="font"
-            type="font/ttf"
-            crossorigin
-        />
-
         <link rel="stylesheet" href="/static/style/base.css" />
-        <link rel="stylesheet" href="/static/style/error.css" />
-        <link rel="stylesheet" href="/static/style/car.css" />
-        <link rel="stylesheet" href="/static/style/cars.css" />
     </head>
     <body>
-        <header>
-            <div class="container">
-                <a href="/"><h1>CARS VIEWER</h1></a>
+    <header>
+        <div class="container">
+            <a href="/"><h1>CARS VIEWER</h1></a>
 
-                <input type="checkbox" id="menu-toggle" />
-                <label for="menu-toggle" class="menu-button">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </label>
+            <input type="checkbox" id="menu-toggle" />
+            <label for="menu-toggle" class="menu-button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
 
-                <nav>
-                    <a href="/cars">CARS</a>
-                    <a href="/brands">BRANDS</a>
-                    <a href="/categories">CATEGORIES</a>
-                </nav>
-            </div>
-        </header>
+            <nav>
+                <a href="/cars">CARS</a>
+                <a href="#" onclick="goToCompare(); return false;" id="compare-nav">COMPARE (0)</a>
+            </nav>
+        </div>
+    </header>
 
-        {{ template "main" . }}
+    {{ template "main" . }}
 
-        <footer>
-            <div class="container">
-                <a href="https://gitea.kood.tech/natkim/viewer">gitea</a>
-                <div>2026</div>
-            </div>
-        </footer>
+    <footer>
+        <div class="container">
+            <a href="https://gitea.kood.tech/natkim/viewer">gitea</a>
+            <div>2026</div>
+        </div>
+    </footer>
+
+    <script>
+        // On page load, update the counter in the navigation
+        document.addEventListener("DOMContentLoaded", updateCompareCount);
+
+        function updateCompareCount() {
+            let ids = JSON.parse(localStorage.getItem('compare_ids') || '[]');
+            const navLink = document.getElementById('compare-nav');
+            if (navLink) {
+                navLink.innerText = `COMPARE (${ids.length})`;
+            }
+        }
+
+        function addToCompare(id) {
+            let ids = JSON.parse(localStorage.getItem('compare_ids') || '[]');
+            if (!ids.includes(id)) {
+                ids.push(id);
+                localStorage.setItem('compare_ids', JSON.stringify(ids));
+                updateCompareCount();
+                alert("Car added to comparison list!");
+            } else {
+                alert("This car is already in your comparison list.");
+            }
+        }
+
+        function goToCompare() {
+            let ids = JSON.parse(localStorage.getItem('compare_ids') || '[]');
+            if (ids.length === 0) {
+                alert('Add some cars to compare first by clicking the compare button on a car page!');
+                return;
+            }
+
+            window.location.href = '/compare?ids=' + ids.join(',');
+        }
+
+        function clearCompare() {
+            localStorage.removeItem('compare_ids');
+            updateCompareCount();
+            window.location.href = '/cars'; // Send them back to the cars list
+        }
+    </script>
     </body>
-</html>
+    </html>
 
 {{end}}

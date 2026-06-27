@@ -45,5 +45,13 @@ func (s *Server) HandleCar(w http.ResponseWriter, r *http.Request) {
 		Category: category,
 	}
 
+	http.SetCookie(w, &http.Cookie{
+		Name:     "pref_category",
+		Value:    strconv.Itoa(car.CategoryID),
+		Path:     "/",
+		MaxAge:   86400 * 30, // 30 days
+		HttpOnly: true,
+	})
+
 	s.RenderPage(w, "car", d)
 }

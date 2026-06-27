@@ -1,0 +1,53 @@
+{{define "main"}}
+    <main>
+        <hgroup class="hero">
+            <h2 class="title" style="color: var(--accent-primary-color);">Compare Models</h2>
+            <button onclick="clearCompare()" style="width: auto; padding: 0.5rem 1rem; margin-top: 1rem; background-color: var(--text-primary-color); color: var(--white);">
+                Clear Comparison List
+            </button>
+        </hgroup>
+
+        {{if .Cars}}
+            <div style="width: 100%; overflow-x: auto; padding-bottom: 1rem;">
+                <table class="compare">
+                    <thead>
+                    <tr>
+                        <th></th> <!-- Removed "Feature" text -->
+                        {{range .Cars}}
+                            <th>{{.Name}} <span style="display: block; font-size: 1rem; font-weight: normal; margin-top: 0.25rem; color: var(--text-secondary-color);">({{.Year}})</span></th>
+                        {{end}}
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="feature-label"><strong>Horsepower</strong></td>
+                        {{range .Cars}}
+                            <td>{{.Specs.Horsepower}} HP</td>
+                        {{end}}
+                    </tr>
+                    <tr>
+                        <td class="feature-label"><strong>Engine</strong></td>
+                        {{range .Cars}}
+                            <td>{{.Specs.Engine}}</td>
+                        {{end}}
+                    </tr>
+                    <tr>
+                        <td class="feature-label"><strong>Transmission</strong></td>
+                        {{range .Cars}}
+                            <td>{{.Specs.Transmission}}</td>
+                        {{end}}
+                    </tr>
+                    <tr>
+                        <td class="feature-label"><strong>Drivetrain</strong></td>
+                        {{range .Cars}}
+                            <td>{{.Specs.Drivetrain}}</td>
+                        {{end}}
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        {{else}}
+            <p style="font-size: 1.2rem; color: var(--text-secondary-color); padding: 2rem 0;">No cars selected for comparison. Go browse some cars and click the compare icon!</p>
+        {{end}}
+    </main>
+{{end}}
