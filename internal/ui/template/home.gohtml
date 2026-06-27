@@ -1,7 +1,25 @@
 {{define "main"}}
 
 <main>
-    <h2>Home</h2>
+    {{if .Recommendations}}
+        <section>
+            <h3 style="color: var(--accent-secondary-color);">Recommended for You</h3>
+            <p>Based on your recent views:</p>
+            <div class="grid">
+                {{range $car := .Recommendations}}
+                    <a href="/cars/{{$car.ID}}" class="card image">
+                        <figure>
+                            <figcaption>
+                                <h3 class="car">{{$car.Name}}</h3>
+                                <p>{{$car.Year}}</p>
+                            </figcaption>
+                            <img loading="lazy" src="{{$car.Image}}" alt="{{$car.Name}}" />
+                        </figure>
+                    </a>
+                {{end}}
+            </div>
+        </section>
+    {{end}}
 </main>
 
 {{end}}
