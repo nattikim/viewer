@@ -1,25 +1,47 @@
 {{define "main"}}
-    <main>
-        <h2>Welcome to Cars Viewer</h2>
+<main>
+    <hgroup class="hero">
+        <h2>Welcome to an automotive database</h2>
+        <p>Browse, compare and discover your favorite cars.</p>
+    </hgroup>
+
+    <section>
+        <h3 style="color: var(--accent-secondary-color)">
+            Recommended for You
+        </h3>
 
         {{if .Recommendations}}
-            <section>
-                <h3 style="color: var(--accent-secondary-color);">Recommended for You</h3>
-                <p>Based on your recent views:</p>
-                <div class="grid">
-                    {{range $car := .Recommendations}}
-                        <a href="/cars/{{$car.ID}}" class="card image">
-                            <figure>
-                                <figcaption>
-                                    <h3 class="car">{{$car.Name}}</h3>
-                                    <p>{{$car.Year}}</p>
-                                </figcaption>
-                                <img loading="lazy" src="{{$car.Image}}" alt="{{$car.Name}}" />
-                            </figure>
-                        </a>
-                    {{end}}
-                </div>
-            </section>
+        <p>Based on your recent views:</p>
+        <div class="grid">
+            {{range $car := .Recommendations}}
+            <a href="/cars/{{$car.ID}}" class="card image">
+                <figure>
+                    <figcaption>
+                        <h3 class="car">{{$car.Name}}</h3>
+                        <p>{{$car.Year}}</p>
+                    </figcaption>
+                    <img
+                        loading="lazy"
+                        src="{{$car.Image}}"
+                        alt="{{$car.Name}}"
+                    />
+                </figure>
+            </a>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="grid">
+            <a href="https://www.hsl.fi/en" target="_blank" class="card image">
+                <figure>
+                    <img
+                        loading="lazy"
+                        src="https://www.kokoromoi.com/wp-content/uploads/2017/09/KokoroMoi_HSL_Logo-1.gif"
+                        alt="HSL"
+                    />
+                </figure>
+            </a>
+        </div>
         {{end}}
-    </main>
+    </section>
+</main>
 {{end}}
