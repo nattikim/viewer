@@ -58,6 +58,19 @@
         <section class="grid">
             {{range $car := .FilteredCars}}
                 <a href="/cars/{{$car.ID}}" class="card image">
+
+                    <button class="compare-btn" data-id="{{$car.ID}}" onclick="event.preventDefault(); event.stopPropagation(); addToCompare({{$car.ID}})">
+                        <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                height="24px"
+                                viewBox="0 -960 960 960"
+                                width="24px"
+                                fill="currentColor"
+                        >
+                            <path d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"/>
+                        </svg>
+                    </button>
+
                     <figure>
                         <img loading="lazy" src="{{$car.Image}}" alt="{{$car.Name}}" />
                         <figcaption>
@@ -66,8 +79,6 @@
                         </figcaption>
                     </figure>
                 </a>
-            {{else}}
-                <p>No models found matching your criteria.</p>
             {{end}}
         </section>
     </main>

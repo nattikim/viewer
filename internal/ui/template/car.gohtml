@@ -40,20 +40,20 @@
             </dl>
 
             <div class="buttons">
-                <!-- TODO: Compare feature -->
-                <button title="Compare" onclick="addToCompare({{.Car.ID}})">
-                    <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            height="24px"
-                            viewBox="0 -960 960 960"
-                            width="24px"
-                    >
-                        <path
-                                d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"
-                        />
-                    </svg>
-                </button>
-                <!-- TODO: Fav feature -->
+                <div class="details-compare-wrapper" style="position: relative; width: 40px; height: 40px;">
+                    <button title="Compare" class="compare-btn" data-id="{{.Car.ID}}" onclick="addToCompare({{.Car.ID}})">
+                        <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                height="24px"
+                                viewBox="0 -960 960 960"
+                                width="24px"
+                                fill="currentColor"
+                        >
+                            <path d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"/>
+                        </svg>
+                    </button>
+                </div>
+
                 <button title="Fav">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
