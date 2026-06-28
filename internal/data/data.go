@@ -1,12 +1,15 @@
 package data
 
 type Data struct {
-	AllCars       []*Car
-	AllBrands     []*Brand
-	AllCategories []*Category
-	CarByID       map[int]*Car
-	BrandByID     map[int]*Brand
-	CategoryByID  map[int]*Category
+	AllCars            []*Car
+	AllBrands          []*Brand
+	AllCategories      []*Category
+	CarByID            map[int]*Car
+	BrandByID          map[int]*Brand
+	CategoryByID       map[int]*Category
+	AllCarsCount       int
+	AllBrandsCount     int
+	AllCategoriesCount int
 }
 
 type Car struct {
@@ -31,9 +34,11 @@ type Brand struct {
 	Name         string `json:"name"`
 	Country      string `json:"country"`
 	FoundingYear int    `json:"foundingYear"`
+	CarsCount    int    `json:"-"`
 }
 
 type Category struct {
-	ID   int    `json:"id"`
-	Name string `json:"name"`
+	ID        int    `json:"id"`
+	Name      string `json:"name"`
+	CarsCount int    `json:"-"`
 }
