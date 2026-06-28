@@ -9,8 +9,15 @@ import (
 
 func (s *Server) HandleCompare(w http.ResponseWriter, r *http.Request) {
 	idsParam := r.URL.Query().Get("ids")
-	idStrings := strings.Split(idsParam, ",")
 
+	if idsParam == "" {
+		if cookie, err := r.Cookie("compareCars"); err == nil && cookie.Value != "" {
+			http.Redirect(w, r, "/compare?ids="+cookie.Value, http.StatusSeeOther)
+			return
+		}
+	}
+
+	idStrings := strings.Split(idsParam, ",")
 	var comparisonCars []*data.Car
 
 	s.mutex.RLock()

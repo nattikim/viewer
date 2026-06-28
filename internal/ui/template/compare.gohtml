@@ -2,19 +2,40 @@
     <main>
         <hgroup class="hero">
             <h2 class="title" style="color: var(--accent-primary-color);">Compare Models</h2>
-            <button onclick="clearCompare()" style="width: auto; padding: 0.5rem 1rem; margin-top: 1rem; background-color: var(--text-primary-color); color: var(--white);">
-                Clear Comparison List
-            </button>
+
+            <div class="compare-actions-bar">
+                <a href="/cars" class="btn-add-compare">
+                    + Add a car to compare
+                </a>
+                <button onclick="clearCompare()" class="btn-clear-compare">
+                    Clear Comparison List
+                </button>
+            </div>
         </hgroup>
 
         {{if .Cars}}
-            <div style="width: 100%; overflow-x: auto; padding-bottom: 1rem;">
+            <div class="compare-table-wrapper">
                 <table class="compare">
                     <thead>
                     <tr>
-                        <th></th> <!-- Removed "Feature" text -->
+                        <th></th>
                         {{range .Cars}}
-                            <th>{{.Name}} <span style="display: block; font-size: 1rem; font-weight: normal; margin-top: 0.25rem; color: var(--text-secondary-color);">({{.Year}})</span></th>
+                            <th class="compare-header-cell">
+                                <button class="compare-btn active" onclick="removeSingleCompare('{{.ID}}')" title="Remove from comparison">
+                                    <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            height="24px"
+                                            viewBox="0 -960 960 960"
+                                            width="24px"
+                                            fill="currentColor"
+                                    >
+                                        <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
+                                    </svg>
+                                </button>
+
+                                <span class="car-title">{{.Name}}</span>
+                                <span class="car-year">({{.Year}})</span>
+                            </th>
                         {{end}}
                     </tr>
                     </thead>
@@ -47,7 +68,23 @@
                 </table>
             </div>
         {{else}}
-            <p style="font-size: 1.2rem; color: var(--text-secondary-color); padding: 2rem 0;">No cars selected for comparison. Go browse some cars and click the compare icon!</p>
+            <p class="compare-empty-state">No cars selected for comparison. Go browse some cars and click the compare icon!</p>
         {{end}}
     </main>
+
+    <script>
+        function removeSingleCompare(id) {
+            let ids = JSON.parse(localStorage.getItem('compare_ids') || '[]');
+            ids = ids.filter(item => String(item) !== String(id));
+            localStorage.setItem('compare_ids', JSON.stringify(ids));
+
+            document.cookie = "compareCars=" + ids.join(',') + "; path=/; max-age=31536000";
+
+            if (ids.length > 0) {
+                window.location.href = `/compare?ids=${ids.join(',')}`;
+            } else {
+                window.location.href = '/compare';
+            }
+        }
+    </script>
 {{end}}
