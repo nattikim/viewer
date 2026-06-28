@@ -6,6 +6,8 @@
         <title>CARS VIEWER</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+        <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico" />
+
         <link rel="stylesheet" href="/static/style/base.css" />
         <link rel="stylesheet" href="/static/style/stats.css" />
         <link rel="stylesheet" href="/static/style/error.css" />
@@ -53,7 +55,9 @@
             });
 
             function updateCompareCount() {
-                let ids = JSON.parse(localStorage.getItem("compare_ids") || "[]");
+                let ids = JSON.parse(
+                    localStorage.getItem("compare_ids") || "[]",
+                );
                 const navLink = document.getElementById("compare-nav");
                 if (navLink) {
                     navLink.innerText = `COMPARE (${ids.length})`;
@@ -61,7 +65,9 @@
             }
 
             function addToCompare(id) {
-                let ids = JSON.parse(localStorage.getItem("compare_ids") || "[]");
+                let ids = JSON.parse(
+                    localStorage.getItem("compare_ids") || "[]",
+                );
                 const index = ids.indexOf(id);
 
                 if (index > -1) {
@@ -77,28 +83,37 @@
                 }
 
                 localStorage.setItem("compare_ids", JSON.stringify(ids));
-                document.cookie = "compareCars=" + ids.join(',') + "; path=/; max-age=31536000";
+                document.cookie =
+                    "compareCars=" +
+                    ids.join(",") +
+                    "; path=/; max-age=31536000";
 
                 updateCompareCount();
                 syncCompareUI();
             }
 
             function syncCompareUI() {
-                let ids = JSON.parse(localStorage.getItem("compare_ids") || "[]");
-                document.querySelectorAll('.compare-btn').forEach(btn => {
-                    const dataId = btn.getAttribute('data-id');
+                let ids = JSON.parse(
+                    localStorage.getItem("compare_ids") || "[]",
+                );
+                document.querySelectorAll(".compare-btn").forEach((btn) => {
+                    const dataId = btn.getAttribute("data-id");
                     if (dataId && ids.includes(Number(dataId))) {
-                        btn.classList.add('active');
+                        btn.classList.add("active");
                     } else {
-                        btn.classList.remove('active');
+                        btn.classList.remove("active");
                     }
                 });
             }
 
             function goToCompare() {
-                let ids = JSON.parse(localStorage.getItem("compare_ids") || "[]");
+                let ids = JSON.parse(
+                    localStorage.getItem("compare_ids") || "[]",
+                );
                 if (ids.length === 0) {
-                    alert("Add some cars to compare first by clicking the compare button!");
+                    alert(
+                        "Add some cars to compare first by clicking the compare button!",
+                    );
                     return;
                 }
                 window.location.href = "/compare?ids=" + ids.join(",");
@@ -106,7 +121,8 @@
 
             function clearCompare() {
                 localStorage.removeItem("compare_ids");
-                document.cookie = "compareCars=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+                document.cookie =
+                    "compareCars=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
                 updateCompareCount();
                 window.location.href = "/cars";
             }
