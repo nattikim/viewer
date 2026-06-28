@@ -5,10 +5,79 @@
         <p>Browse, compare and discover your favorite cars.</p>
     </hgroup>
 
-    <section>
-        <h3 style="color: var(--accent-secondary-color)">
-            Recommended for You
-        </h3>
+    <section class="stats">
+        <h3 style="margin-bottom: 0.5rem">Database Statistics</h3>
+        <div class="dashboard">
+            <div class="column">
+                <div class="card models">
+                    <h4>
+                        Total Car Models:
+                        <a href="/cars">{{.Data.AllCarsCount}}</a>
+                    </h4>
+                </div>
+
+                <div class="card categories">
+                    <h4>Total Categories: {{.Data.AllCategoriesCount}}</h4>
+                    {{range .Data.AllCategories}}
+                    <div class="bar-wrapper">
+                        <div class="bar-label">
+                            <a href="/cars?category={{.ID}}">{{.Name}}</a>
+                            <span>cars: {{.CarsCount}}</span>
+                        </div>
+                        <div class="bar-container">
+                            <div
+                                class="bar-fill"
+                                style="width: {{.StatsPercentage}}%"
+                            ></div>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+
+                <div class="card">
+                    <h4>
+                        Newest Model*:
+                        <a href="/cars?model={{.Data.NewestModel.ID}}"
+                            >{{.Data.NewestModel.Name}}
+                            {{.Data.NewestModel.Year}}</a
+                        >
+                    </h4>
+                    <p>* or one of</p>
+                </div>
+                <div class="card models">
+                    <h4>
+                        Oldest Model*:
+                        <a href="/cars?model={{.Data.OldestModel.ID}}"
+                            >{{.Data.OldestModel.Name}}
+                            {{.Data.OldestModel.Year}}</a
+                        >
+                    </h4>
+                    <p>* or one of</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>Total Brands: {{.Data.AllBrandsCount}}</h4>
+                {{range .Data.AllBrands}}
+                <div class="bar-wrapper">
+                    <div class="bar-label">
+                        <a href="/cars?brand={{.ID}}">{{.Name}}</a>
+                        <span>cars: {{.CarsCount}}</span>
+                    </div>
+                    <div class="bar-container">
+                        <div
+                            class="bar-fill"
+                            style="width: {{.StatsPercentage}}%"
+                        ></div>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </section>
+
+    <section class="recommendations">
+        <h3>Recommended for You</h3>
 
         {{if .Recommendations}}
         <p>Based on your recent views:</p>
@@ -17,7 +86,7 @@
             <a href="/cars/{{$car.ID}}" class="card image">
                 <figure>
                     <figcaption>
-                        <h3 class="car">{{$car.Name}}</h3>
+                        <h4 class="car">{{$car.Name}}</h4>
                         <p>{{$car.Year}}</p>
                     </figcaption>
                     <img
