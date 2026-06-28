@@ -40,35 +40,55 @@
             </dl>
 
             <div class="buttons">
-                <div class="details-compare-wrapper" style="position: relative; width: 40px; height: 40px;">
-                    <button title="Compare" class="compare-btn" data-id="{{.Car.ID}}" onclick="addToCompare({{.Car.ID}})">
-                        <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                height="24px"
-                                viewBox="0 -960 960 960"
-                                width="24px"
-                                fill="currentColor"
-                        >
-                            <path d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"/>
-                        </svg>
-                    </button>
-                </div>
 
-                <button title="Fav">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        height="24px"
-                        viewBox="0 -960 960 960"
-                        width="24px"
-                    >
-                        <path
-                            d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm-43 59 45-192-149-129 196-17 77-181 77 181 196 17-149 129 45 192-169-102-169 102Zm169-242Z"
-                        />
+                <button title="Compare" class="compare-btn shift" data-id="{{.Car.ID}}" onclick="addToCompare({{.Car.ID}})">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                        <path d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"/>
+                    </svg>
+                </button>
+
+                <button title="Favourite" class="fav-btn shift" data-id="{{.Car.ID}}" onclick="toggleSingleFavorite({{.Car.ID}})">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+                        <path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm-43 59 45-192-149-129 196-17 77-181 77 181 196 17-149 129 45 192-169-102-169 102Zm169-242Z"/>
                     </svg>
                 </button>
             </div>
         </section>
     </article>
 </main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        syncSingleFavoriteUI({{.Car.ID}});
+    });
+
+    function toggleSingleFavorite(carId) {
+        let favorites = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
+        const index = favorites.indexOf(carId);
+
+        if (index === -1) {
+            favorites.push(carId);
+        } else {
+            favorites.splice(index, 1);
+        }
+
+        localStorage.setItem("favorite_ids", JSON.stringify(favorites));
+        document.cookie = "favoriteCars=" + favorites.join(',') + "; path=/; max-age=31536000";
+        if (typeof updateFavsNavCount === "function") updateFavsNavCount();
+        syncSingleFavoriteUI(carId);
+    }
+
+    function syncSingleFavoriteUI(carId) {
+        let favorites = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
+        const btn = document.querySelector(`.fav-btn[data-id="${carId}"]`);
+        if (!btn) return;
+
+        if (favorites.includes(carId)) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    }
+</script>
 
 {{end}}

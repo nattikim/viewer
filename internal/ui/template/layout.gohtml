@@ -29,6 +29,15 @@
                     <a
                         href="#"
                         onclick="
+                            goToFavorites();
+                            return false;
+                        "
+                        id="favs-nav"
+                        >FAVOURITES (0)</a
+                    >
+                    <a
+                        href="#"
+                        onclick="
                             goToCompare();
                             return false;
                         "
@@ -52,6 +61,8 @@
             document.addEventListener("DOMContentLoaded", () => {
                 updateCompareCount();
                 syncCompareUI();
+                if (typeof updateFavsNavCount === "function")
+                    updateFavsNavCount();
             });
 
             function updateCompareCount() {
@@ -64,6 +75,31 @@
                 }
             }
 
+            function updateFavsNavCount() {
+                let ids = JSON.parse(
+                    localStorage.getItem("favorite_ids") || "[]",
+                );
+                const navLink = document.getElementById("favs-nav");
+                if (navLink) {
+                    navLink.innerText = `FAVOURITES (${ids.length})`;
+                }
+                document.cookie =
+                    "favoriteCars=" +
+                    ids.join(",") +
+                    "; path=/; max-age=31536000";
+            }
+
+            function goToFavorites() {
+                let ids = JSON.parse(
+                    localStorage.getItem("favorite_ids") || "[]",
+                );
+                if (ids.length > 0) {
+                    window.location.href = "/favorites?ids=" + ids.join(",");
+                } else {
+                    window.location.href = "/favorites";
+                }
+            }
+
             function addToCompare(id) {
                 let ids = JSON.parse(
                     localStorage.getItem("compare_ids") || "[]",
@@ -72,14 +108,12 @@
 
                 if (index > -1) {
                     ids.splice(index, 1);
-                    alert("Car removed from comparison list!");
                 } else {
                     if (ids.length >= 4) {
                         alert("You can compare up to 4 vehicles at a time.");
                         return;
                     }
                     ids.push(id);
-                    alert("Car added to comparison list!");
                 }
 
                 localStorage.setItem("compare_ids", JSON.stringify(ids));
@@ -110,13 +144,11 @@
                 let ids = JSON.parse(
                     localStorage.getItem("compare_ids") || "[]",
                 );
-                if (ids.length === 0) {
-                    alert(
-                        "Add some cars to compare first by clicking the compare button!",
-                    );
-                    return;
+                if (ids.length > 0) {
+                    window.location.href = "/compare?ids=" + ids.join(",");
+                } else {
+                    window.location.href = "/compare";
                 }
-                window.location.href = "/compare?ids=" + ids.join(",");
             }
 
             function clearCompare() {
@@ -124,7 +156,7 @@
                 document.cookie =
                     "compareCars=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
                 updateCompareCount();
-                window.location.href = "/cars";
+                window.location.href = "/compare";
             }
         </script>
     </body>

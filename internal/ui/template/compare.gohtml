@@ -1,90 +1,109 @@
 {{define "main"}}
-    <main>
-        <hgroup class="hero">
-            <h2 class="title" style="color: var(--accent-primary-color);">Compare Models</h2>
+<main>
+    <hgroup class="hero">
+        <h2 class="title">Compare Models</h2>
 
-            <div class="compare-actions-bar">
-                <a href="/cars" class="btn-add-compare">
-                    + Add a car to compare
-                </a>
-                <button onclick="clearCompare()" class="btn-clear-compare">
-                    Clear Comparison List
-                </button>
-            </div>
-        </hgroup>
+        <div class="compare-actions-bar">
+            <a
+                href="/cars"
+                class="btn-add-compare {{if eq (len .Cars) 4}}disabled{{end}}"
+            >
+                + Add a car to compare
+            </a>
+            <button
+                onclick="clearCompare()"
+                class="btn-clear-compare"
+                {{if
+                not
+                .Cars}}disabled{{end}}
+            >
+                Clear Comparison List
+            </button>
+        </div>
+    </hgroup>
 
-        {{if .Cars}}
-            <div class="compare-table-wrapper">
-                <table class="compare">
-                    <thead>
-                    <tr>
-                        <th></th>
-                        {{range .Cars}}
-                            <th class="compare-header-cell">
-                                <button class="compare-btn active" onclick="removeSingleCompare('{{.ID}}')" title="Remove from comparison">
-                                    <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            height="24px"
-                                            viewBox="0 -960 960 960"
-                                            width="24px"
-                                            fill="currentColor"
-                                    >
-                                        <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
-                                    </svg>
-                                </button>
+    {{if .Cars}}
+    <div class="compare-table-wrapper">
+        <table class="compare">
+            <thead>
+                <tr>
+                    <th></th>
+                    {{range .Cars}}
+                    <th class="compare-header-cell">
+                        <button
+                            class="compare-btn active"
+                            onclick="removeSingleCompare('{{.ID}}')"
+                            title="Remove from comparison"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                height="24px"
+                                viewBox="0 -960 960 960"
+                                width="24px"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                                />
+                            </svg>
+                        </button>
 
-                                <span class="car-title">{{.Name}}</span>
-                                <span class="car-year">({{.Year}})</span>
-                            </th>
-                        {{end}}
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td class="feature-label"><strong>Horsepower</strong></td>
-                        {{range .Cars}}
-                            <td>{{.Specs.Horsepower}} HP</td>
-                        {{end}}
-                    </tr>
-                    <tr>
-                        <td class="feature-label"><strong>Engine</strong></td>
-                        {{range .Cars}}
-                            <td>{{.Specs.Engine}}</td>
-                        {{end}}
-                    </tr>
-                    <tr>
-                        <td class="feature-label"><strong>Transmission</strong></td>
-                        {{range .Cars}}
-                            <td>{{.Specs.Transmission}}</td>
-                        {{end}}
-                    </tr>
-                    <tr>
-                        <td class="feature-label"><strong>Drivetrain</strong></td>
-                        {{range .Cars}}
-                            <td>{{.Specs.Drivetrain}}</td>
-                        {{end}}
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        {{else}}
-            <p class="compare-empty-state">No cars selected for comparison. Go browse some cars and click the compare icon!</p>
-        {{end}}
-    </main>
+                        <span class="car-title">{{.Name}}</span>
+                        <span class="car-year">({{.Year}})</span>
+                    </th>
+                    {{end}}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-label"><strong>Horsepower</strong></td>
+                    {{range .Cars}}
+                    <td>{{.Specs.Horsepower}} HP</td>
+                    {{end}}
+                </tr>
+                <tr>
+                    <td class="feature-label"><strong>Engine</strong></td>
+                    {{range .Cars}}
+                    <td>{{.Specs.Engine}}</td>
+                    {{end}}
+                </tr>
+                <tr>
+                    <td class="feature-label"><strong>Transmission</strong></td>
+                    {{range .Cars}}
+                    <td>{{.Specs.Transmission}}</td>
+                    {{end}}
+                </tr>
+                <tr>
+                    <td class="feature-label"><strong>Drivetrain</strong></td>
+                    {{range .Cars}}
+                    <td>{{.Specs.Drivetrain}}</td>
+                    {{end}}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="compare-empty-state">
+        No cars selected for comparison. Go browse some cars and click the
+        compare icon!
+    </p>
+    {{end}}
+</main>
 
-    <script>
-        function removeSingleCompare(id) {
-            let ids = JSON.parse(localStorage.getItem('compare_ids') || '[]');
-            ids = ids.filter(item => String(item) !== String(id));
-            localStorage.setItem('compare_ids', JSON.stringify(ids));
+<script>
+    function removeSingleCompare(id) {
+        let ids = JSON.parse(localStorage.getItem("compare_ids") || "[]");
+        ids = ids.filter((item) => String(item) !== String(id));
+        localStorage.setItem("compare_ids", JSON.stringify(ids));
 
-            document.cookie = "compareCars=" + ids.join(',') + "; path=/; max-age=31536000";
+        document.cookie =
+            "compareCars=" + ids.join(",") + "; path=/; max-age=31536000";
 
-            if (ids.length > 0) {
-                window.location.href = `/compare?ids=${ids.join(',')}`;
-            } else {
-                window.location.href = '/compare';
-            }
+        if (ids.length > 0) {
+            window.location.href = `/compare?ids=${ids.join(",")}`;
+        } else {
+            window.location.href = "/compare";
         }
-    </script>
+    }
+</script>
 {{end}}
