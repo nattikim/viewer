@@ -65,7 +65,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-		if drivetrain != "" && strings.ToLower(car.Specs.Drivetrain) != strings.ToLower(drivetrain) {
+		if drivetrain != "" && !strings.EqualFold(car.Specs.Drivetrain, drivetrain) {
 			continue
 		}
 
