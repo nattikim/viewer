@@ -403,6 +403,15 @@ main.cars form select, main.cars form input {
     background: var(--bg-secondary-color);
 }
 
+select {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+}
+
 /* =============================== COMPARISON MATRICES =============================== */
 
 table.compare {
