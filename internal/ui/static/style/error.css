@@ -22,6 +22,7 @@ main.error .msg {
     margin: 0;
     font-family: "Text-Primary";
     text-transform: lowercase;
+    text-align: center;
 
     font-size: 2rem;
 }
