@@ -27,7 +27,7 @@ func main() {
 	mux.HandleFunc("GET /cars/{id}", s.HandleCar)
 
 	mux.HandleFunc("GET /compare", s.HandleCompare)
-	// mux.HandleFunc("GET /favorites", s.HandleFavorites)
+	mux.HandleFunc("GET /favorites", s.HandleFavorites)
 
 	mux.Handle("GET /static/", http.FileServer(http.Dir("internal/ui")))
 

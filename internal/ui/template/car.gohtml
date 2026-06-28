@@ -73,6 +73,8 @@
         }
 
         localStorage.setItem("favorite_ids", JSON.stringify(favorites));
+        document.cookie = "favoriteCars=" + favorites.join(',') + "; path=/; max-age=31536000";
+        if (typeof updateFavsNavCount === "function") updateFavsNavCount();
         syncSingleFavoriteUI(carId);
     }
 

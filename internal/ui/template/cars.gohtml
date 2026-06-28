@@ -49,9 +49,6 @@
             </form>
         </hgroup>
 
-        <div class="catalog-actions">
-            <button id="toggle-favs-btn" onclick="toggleFavsFilter()" class="action-btn">Show Favourites (<span id="favs-count">0</span>)</button>
-        </div>
 
         {{if .FilteredCars}}
             <p class="results-count" style="margin: 1rem 0; font-weight: bold; color: var(--text-secondary-color);">
@@ -88,20 +85,20 @@
     </main>
 
     <script>
-        let showingFavsOnly = false;
-
         document.addEventListener("DOMContentLoaded", () => {
             // Keeps your current compare load syncing safe
             if (typeof updateCompareCount === "function") updateCompareCount();
             if (typeof syncCompareUI === "function") syncCompareUI();
 
             // Initialize Favorites UI
-            updateFavsCount();
             syncFavoritesUI();
         });
 
         function toggleFavorite(event, carId) {
-            if (event) event.stopPropagation();
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
 
             let favorites = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
             const index = favorites.indexOf(carId);
@@ -113,21 +110,10 @@
             }
 
             localStorage.setItem("favorite_ids", JSON.stringify(favorites));
+            document.cookie = "favoriteCars=" + favorites.join(',') + "; path=/; max-age=31536000";
 
-            updateFavsCount();
+            if (typeof updateFavsNavCount === "function") updateFavsNavCount();
             syncFavoritesUI();
-
-            if (showingFavsOnly) {
-                filterCarCards(true);
-            }
-        }
-
-        function updateFavsCount() {
-            const countEl = document.getElementById("favs-count");
-            if (countEl) {
-                let favorites = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
-                countEl.innerText = favorites.length;
-            }
         }
 
         function syncFavoritesUI() {
@@ -138,40 +124,6 @@
                     btn.classList.add('active');
                 } else {
                     btn.classList.remove('active');
-                }
-            });
-        }
-
-        function toggleFavsFilter() {
-            showingFavsOnly = !showingFavsOnly;
-            const btn = document.getElementById("toggle-favs-btn");
-            if (!btn) return;
-
-            if (showingFavsOnly) {
-                btn.classList.add("active");
-                btn.innerHTML = `Show All Cars`;
-                filterCarCards(true);
-            } else {
-                btn.classList.remove("active");
-                btn.innerHTML = `Show Favourites (<span id="favs-count">0</span>)`;
-                filterCarCards(false);
-            }
-            updateFavsCount();
-        }
-
-        function filterCarCards(favoritesOnly) {
-            let favorites = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
-
-            document.querySelectorAll('.card').forEach(card => {
-                const favBtn = card.querySelector('.fav-btn');
-                if (!favBtn) return;
-
-                const carId = Number(favBtn.getAttribute('data-id'));
-
-                if (favoritesOnly && !favorites.includes(carId)) {
-                    card.style.display = 'none';
-                } else {
-                    card.style.display = '';
                 }
             });
         }

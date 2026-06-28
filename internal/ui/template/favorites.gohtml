@@ -1,0 +1,121 @@
+{{define "main"}}
+<main class="cars">
+    <hgroup class="hero">
+        <h2 class="title">My Favourites</h2>
+
+        <div class="compare-actions-bar">
+            <a href="/cars" class="btn-add-compare">
+                + Add a car to favourites
+            </a>
+            <button
+                onclick="clearFavorites()"
+                class="btn-clear-compare"
+                {{if
+                not
+                .Cars}}disabled{{end}}
+            >
+                Clear Favourites List
+            </button>
+        </div>
+    </hgroup>
+
+    {{if .Cars}}
+    <section class="grid">
+        {{range $car := .Cars}}
+        <a href="/cars/{{$car.ID}}" class="card image">
+            <button
+                class="compare-btn"
+                data-id="{{$car.ID}}"
+                onclick="event.preventDefault(); event.stopPropagation(); addToCompare({{$car.ID}})"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="24px"
+                    viewBox="0 -960 960 960"
+                    width="24px"
+                    fill="currentColor"
+                >
+                    <path
+                        d="m320-213-20-20 130-130H132v-28h298L300-521l20-20 164 164-164 164Zm320-207L476-584l164-164 20 20-130 130h298v28H530l130 130-20 20Z"
+                    />
+                </svg>
+            </button>
+
+            <button
+                class="fav-btn active"
+                data-id="{{$car.ID}}"
+                onclick="removeSingleFavorite(event, '{{$car.ID}}')"
+                aria-label="Remove favourite"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="24px"
+                    viewBox="0 -960 960 960"
+                    width="24px"
+                >
+                    <path
+                        d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm-43 59 45-192-149-129 196-17 77-181 77 181 196 17-149 129 45 192-169-102-169 102Zm169-242Z"
+                    />
+                </svg>
+            </button>
+
+            <figure>
+                <img loading="lazy" src="{{$car.Image}}" alt="{{$car.Name}}" />
+                <figcaption>
+                    <h3 class="car">{{$car.Name}}</h3>
+                    <p>
+                        {{$car.Year}} | {{$car.Specs.Drivetrain}} |
+                        {{$car.Specs.Transmission}}
+                    </p>
+                </figcaption>
+            </figure>
+        </a>
+        {{end}}
+    </section>
+    {{else}}
+    <p class="compare-empty-state">
+        No cars favorited yet. Go browse some cars and click the star icon!
+    </p>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let ids = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
+            if (ids.length > 0) {
+                document.cookie =
+                    "favoriteCars=" +
+                    ids.join(",") +
+                    "; path=/; max-age=31536000";
+                window.location.replace("/favorites?ids=" + ids.join(","));
+            }
+        });
+    </script>
+    {{end}}
+</main>
+
+<script>
+    function removeSingleFavorite(event, id) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        let ids = JSON.parse(localStorage.getItem("favorite_ids") || "[]");
+        ids = ids.filter((item) => String(item) !== String(id));
+        localStorage.setItem("favorite_ids", JSON.stringify(ids));
+
+        document.cookie =
+            "favoriteCars=" + ids.join(",") + "; path=/; max-age=31536000";
+
+        if (ids.length > 0) {
+            window.location.href = `/favorites?ids=${ids.join(",")}`;
+        } else {
+            window.location.href = "/favorites";
+        }
+    }
+    function clearFavorites() {
+        localStorage.removeItem("favorite_ids");
+        document.cookie =
+            "favoriteCars=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+        if (typeof updateFavsNavCount === "function") updateFavsNavCount();
+        window.location.href = "/favorites";
+    }
+</script>
+{{end}}
