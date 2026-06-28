@@ -1,0 +1,70 @@
+.dashboard {
+    display: flex;
+    gap: var(--spacing);
+    margin: 0 auto;
+}
+.stats .card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+.bar-wrapper {
+    margin-bottom: 15px;
+}
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-family: "Text-Secondary" sans-serif;
+    font-size: 14px;
+}
+.bar-label span {
+    color: var(--accent-secondary-color);
+    font-family: "Text-Secondary" sans-serif;
+    font-size: 1rem;
+}
+.bar-container {
+    background: #e0e0e0;
+    border-radius: 4px;
+    height: 20px;
+    width: 100%;
+    overflow: hidden;
+}
+.bar-fill {
+    background: #3b82f6;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.stat-ring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.ring-text {
+    position: absolute;
+    text-align: center;
+    top: 45px;
+}
+.ring-text h3 {
+    margin: 0;
+    font-size: 20px;
+}
+circle {
+    fill: none;
+    stroke-width: 8;
+    transform: rotate(-90deg);
+    transform-origin: 50px 50px;
+}
+.bg-circle {
+    stroke: #e0e0e0;
+}
+.fill-circle {
+    stroke: #10b981;
+    stroke-linecap: round;
+}
