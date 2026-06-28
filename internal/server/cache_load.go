@@ -1,6 +1,9 @@
 package server
 
-import "cars-viewer/internal/data"
+import (
+	"cars-viewer/internal/data"
+	"sync"
+)
 
 func (s *Server) LoadCache() error {
 	var allData data.Data
@@ -9,30 +12,21 @@ func (s *Server) LoadCache() error {
 	go func() {
 		cars, err := s.carsAPI.FetchModels()
 		if err == nil {
-			allCars, carByID := data.BuildCarData(cars, s.carsAPI.ImagesURL)
-
-			allData.AllCars = allCars
-			allData.CarByID = carByID
+			allData.AllCars, allData.CarByID = data.BuildCarData(cars, s.carsAPI.ImagesURL)
 		}
 		errChan <- err
 	}()
 	go func() {
 		categories, err := s.carsAPI.FetchCategories()
 		if err == nil {
-			allCategories, categoryByID := data.BuildCategoryData(categories)
-
-			allData.AllCategories = allCategories
-			allData.CategoryByID = categoryByID
+			allData.CategoryByID = data.BuildCategoryByIDData(categories)
 		}
 		errChan <- err
 	}()
 	go func() {
 		brands, err := s.carsAPI.FetchManufacturers()
 		if err == nil {
-			allBrands, brandByID := data.BuildBrandData(brands)
-
-			allData.AllBrands = allBrands
-			allData.BrandByID = brandByID
+			allData.BrandByID = data.BuildBrandByIDData(brands)
 		}
 		errChan <- err
 	}()
@@ -42,6 +36,15 @@ func (s *Server) LoadCache() error {
 			return err
 		}
 	}
+
+	var wg sync.WaitGroup
+	wg.Go(func() { allData.AllBrands = data.BuildActiveBrandsData(allData.AllCars, allData.BrandByID) })
+	wg.Go(func() { allData.AllCategories = data.BuildActiveCategoriesData(allData.AllCars, allData.CategoryByID) })
+	wg.Wait()
+
+	allData.AllCarsCount = len(allData.AllCars)
+	allData.AllBrandsCount = len(allData.AllBrands)
+	allData.AllCategoriesCount = len(allData.AllCategories)
 
 	s.mutex.Lock()
 	s.cache = allData
