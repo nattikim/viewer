@@ -21,12 +21,17 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 	var matchedCars []*data.Car
 	drivetrainMap := make(map[string]bool)
 	usedCategoryIDs := make(map[int]bool) // Track used categories
+	yearMap := make(map[int]bool)
 
 	for _, car := range s.cache.AllCars {
 		// Track used categories and drivetrains
 		usedCategoryIDs[car.CategoryID] = true
 		if car.Specs.Drivetrain != "" {
 			drivetrainMap[car.Specs.Drivetrain] = true
+		}
+
+		if car.Year > 0 {
+			yearMap[car.Year] = true
 		}
 
 		// Filtering logic
@@ -48,8 +53,17 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 				continue
 			}
 		}
-		if trans != "" && strings.ToLower(car.Specs.Transmission) != trans {
-			continue
+		if trans != "" {
+			carTrans := strings.ToLower(car.Specs.Transmission)
+			if trans == "automatic" {
+				if !strings.Contains(carTrans, "auto") && !strings.Contains(carTrans, "cvt") && !strings.Contains(carTrans, "dct") {
+					continue
+				}
+			} else if trans == "manual" {
+				if !strings.Contains(carTrans, "manual") {
+					continue
+				}
+			}
 		}
 		if drivetrain != "" && strings.ToLower(car.Specs.Drivetrain) != strings.ToLower(drivetrain) {
 			continue
@@ -58,6 +72,14 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		matchedCars = append(matchedCars, car)
 	}
 	s.mutex.RUnlock()
+
+	var years []int
+	for y := range yearMap {
+		years = append(years, y)
+	}
+	sort.Slice(years, func(i, j int) bool {
+		return years[i] > years[j]
+	})
 
 	// Filter categories to only those that have cars
 	var activeCategories []*data.Category
@@ -81,11 +103,13 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		Brands                                          []*data.Brand
 		Categories                                      []*data.Category
 		Drivetrains                                     []string
+		YearList                                        []int
 	}{
 		PageStatus:   data.PageStatus{StatusCode: http.StatusOK, StatusText: "OK"},
 		FilteredCars: matchedCars,
 		Brand:        brandID, Category: catID, YearFrom: yearFrom, YearTo: yearTo, Trans: trans, Drive: drivetrain,
 		Brands: s.cache.AllBrands, Categories: activeCategories, Drivetrains: drivetrains,
+		YearList: years,
 	}
 	s.RenderPage(w, "cars", d)
 }
