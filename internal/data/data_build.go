@@ -5,8 +5,9 @@ import (
 	"sort"
 )
 
-func BuildCarData(cars []*Car, imageURL string) ([]*Car, map[int]*Car) {
+func BuildCarData(cars []*Car, imageURL string) ([]*Car, map[int]*Car, *Car, *Car) {
 	carMap := make(map[int]*Car, len(cars))
+	newestModel, oldestModel := cars[0], cars[0]
 
 	sort.Slice(cars, func(i, j int) bool {
 		return cars[i].Name < cars[j].Name
@@ -15,9 +16,16 @@ func BuildCarData(cars []*Car, imageURL string) ([]*Car, map[int]*Car) {
 	for i := range cars {
 		cars[i].Image = imageURL + cars[i].Image
 		carMap[cars[i].ID] = cars[i]
+
+		if cars[i].Year > newestModel.Year {
+			newestModel = cars[i]
+		}
+		if cars[i].Year < oldestModel.Year {
+			oldestModel = cars[i]
+		}
 	}
 
-	return cars, carMap
+	return cars, carMap, newestModel, oldestModel
 }
 
 func BuildBrandByIDData(brands []*Brand) map[int]*Brand {
@@ -59,6 +67,10 @@ func BuildActiveBrandsData(cars []*Car, brands map[int]*Brand) []*Brand {
 		return activeBrands[i].Name < activeBrands[j].Name
 	})
 
+	for i := range activeBrands {
+		activeBrands[i].StatsPercentage = float64(activeBrands[i].CarsCount) / float64(len(cars)) * 100
+	}
+
 	return activeBrands
 }
 
@@ -80,6 +92,10 @@ func BuildActiveCategoriesData(cars []*Car, categories map[int]*Category) []*Cat
 	sort.Slice(activeCategories, func(i, j int) bool {
 		return activeCategories[i].Name < activeCategories[j].Name
 	})
+
+	for i := range activeCategories {
+		activeCategories[i].StatsPercentage = float64(activeCategories[i].CarsCount) / float64(len(cars)) * 100
+	}
 
 	return activeCategories
 }

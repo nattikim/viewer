@@ -12,7 +12,7 @@ func (s *Server) LoadCache() error {
 	go func() {
 		cars, err := s.carsAPI.FetchModels()
 		if err == nil {
-			allData.AllCars, allData.CarByID = data.BuildCarData(cars, s.carsAPI.ImagesURL)
+			allData.AllCars, allData.CarByID, allData.NewestModel, allData.OldestModel = data.BuildCarData(cars, s.carsAPI.ImagesURL)
 		}
 		errChan <- err
 	}()
@@ -38,8 +38,12 @@ func (s *Server) LoadCache() error {
 	}
 
 	var wg sync.WaitGroup
-	wg.Go(func() { allData.AllBrands = data.BuildActiveBrandsData(allData.AllCars, allData.BrandByID) })
-	wg.Go(func() { allData.AllCategories = data.BuildActiveCategoriesData(allData.AllCars, allData.CategoryByID) })
+	wg.Go(func() {
+		allData.AllBrands = data.BuildActiveBrandsData(allData.AllCars, allData.BrandByID)
+	})
+	wg.Go(func() {
+		allData.AllCategories = data.BuildActiveCategoriesData(allData.AllCars, allData.CategoryByID)
+	})
 	wg.Wait()
 
 	allData.AllCarsCount = len(allData.AllCars)

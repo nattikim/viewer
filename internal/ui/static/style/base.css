@@ -19,15 +19,15 @@
     --max-view-width: 1200px;
 
     /* Light Theme Palette Configuration */
-    --bg-primary-color: #F8F9FA;      /* Crisp Light Grey background */
-    --bg-secondary-color: #FFFFFF;    /* Clean White for structural cards/header */
+    --bg-primary-color: #f8f9fa; /* Crisp Light Grey background */
+    --bg-secondary-color: #ffffff; /* Clean White for structural cards/header */
 
-    --accent-primary-color: #0066CC;  /* Modern High-contrast Electric Blue */
-    --accent-secondary-color: #FF5722; /* Warning/Action Sunset Orange */
+    --accent-primary-color: #0066cc; /* Modern High-contrast Electric Blue */
+    --accent-secondary-color: #ff5722; /* Warning/Action Sunset Orange */
 
-    --text-primary-color: #1A1E24;    /* High-contrast Deep Carbon Gray/Black */
-    --text-secondary-color: #555555;  /* Muted Slate Grey for secondary tags */
-    --highlight-color: #E8F0FE;       /* Ice Blue for structural hover highlights */
+    --text-primary-color: #1a1e24; /* High-contrast Deep Carbon Gray/Black */
+    --text-secondary-color: #555555; /* Muted Slate Grey for secondary tags */
+    --highlight-color: #e8f0fe; /* Ice Blue for structural hover highlights */
 
     --white: #fff;
     --black: #000;
@@ -65,7 +65,7 @@ header {
     padding: var(--spacing);
     color: var(--text-primary-color);
     background-color: var(--bg-secondary-color);
-    border-bottom: var(--line-weight) solid #E0E0E0;
+    border-bottom: var(--line-weight) solid #e0e0e0;
 }
 
 header .container {
@@ -228,7 +228,7 @@ header h1 {
 .filter-form input {
     width: 100%;
     padding: 0.6rem;
-    border: 1px solid #E0E0E0;
+    border: 1px solid #e0e0e0;
     border-radius: 4px;
     background: var(--bg-secondary-color);
 }
@@ -251,7 +251,7 @@ header h1 {
 
 .reset-btn {
     padding: 0.5rem 1rem;
-    background-color: #E0E0E0;
+    background-color: #e0e0e0;
     color: #333;
     text-decoration: none;
     border-radius: 4px;
@@ -287,7 +287,7 @@ main .hero {
     gap: 0.5rem;
     padding: var(--spacing) 0;
     margin-bottom: var(--spacing);
-    border-bottom: var(--line-weight) solid #E0E0E0;
+    border-bottom: var(--line-weight) solid #e0e0e0;
     color: var(--text-secondary-color);
 }
 
@@ -308,7 +308,7 @@ main .card {
     overflow: hidden;
     position: relative;
     background-color: var(--bg-secondary-color);
-    border: var(--line-weight) solid #E0E0E0;
+    border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
 }
 
@@ -381,8 +381,10 @@ main .grid .card.image {
     max-width: calc((100% - (var(--spacing) * 2)) / 3);
     flex: 0 0 calc((100% - (var(--spacing) * 2)) / 3);
     box-sizing: border-box;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 main .card.image figure figcaption {
@@ -393,7 +395,11 @@ main .card.image figure figcaption {
     height: 100%;
     padding: var(--spacing);
     /* Made colorful: semi-transparent high-quality ice blue tint gradient overlay */
-    background: linear-gradient(180deg, rgba(232, 240, 254, 0.6) 0%, rgba(232, 240, 254, 0.9) 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(232, 240, 254, 0.6) 0%,
+        rgba(232, 240, 254, 0.9) 100%
+    );
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -401,7 +407,7 @@ main .card.image figure figcaption {
     z-index: 2;
 }
 
-main .card.image figure figcaption h3.car {
+main .card.image figure figcaption h4.car {
     color: var(--accent-primary-color);
     font-size: 1.4rem;
     margin-bottom: 0.25rem;
@@ -417,19 +423,23 @@ main .card.image figure figcaption p {
 /* HOVER FEEDBACK EFFECT: Darkens the caption backdrop drastically and elevates the card depth */
 main .grid .card.image:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
 main .grid .card.image:hover figure figcaption {
-    background: linear-gradient(180deg, rgba(26, 30, 36, 0.7) 0%, rgba(26, 30, 36, 0.9) 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(26, 30, 36, 0.7) 0%,
+        rgba(26, 30, 36, 0.9) 100%
+    );
 }
 
-main .grid .card.image:hover figure figcaption h3.car {
-    color: #3399FF; /* Brighter legible variant against the darker background */
+main .grid .card.image:hover figure figcaption h4.car {
+    color: #3399ff; /* Brighter legible variant against the darker background */
 }
 
 main .grid .card.image:hover figure figcaption p {
-    color: #E8F0FE; /* Crisp contrast color for text label descriptors */
+    color: #e8f0fe; /* Crisp contrast color for text label descriptors */
 }
 
 /* ===================== SINGLE CAR SPECIFICATION PROFILE DETAILS SHEET ===================== */
@@ -456,7 +466,7 @@ main.car .grid .card.specs {
     gap: var(--spacing);
     padding: var(--spacing);
     background-color: var(--bg-secondary-color);
-    border: var(--line-weight) solid #E0E0E0;
+    border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
     position: relative;
 }
@@ -478,7 +488,7 @@ main.car .card.specs dl {
 main.car .card.specs dt {
     font-family: "Text-Secondary", monospace;
     color: var(--text-secondary-color);
-    border-bottom: var(--line-weight) solid #E0E0E0;
+    border-bottom: var(--line-weight) solid #e0e0e0;
     text-transform: uppercase;
     font-size: 0.9rem;
     padding-bottom: 2px;
@@ -500,9 +510,10 @@ main.car .card.specs .buttons {
     gap: 1rem;
 }
 
-main.cars form select, main.cars form input {
+main.cars form select,
+main.cars form input {
     padding: 0.8rem;
-    border: 1px solid #E0E0E0;
+    border: 1px solid #e0e0e0;
     border-radius: 4px;
     background: var(--bg-secondary-color);
 }
@@ -521,20 +532,22 @@ select {
 table.compare {
     width: 100%;
     border-collapse: separate;
-    border-spacing: var(--spacing); /* Generates spacious extra margins across columns for ultimate readability */
+    border-spacing: var(
+        --spacing
+    ); /* Generates spacious extra margins across columns for ultimate readability */
     margin-top: 1rem;
 }
 
 table.compare th {
     background-color: var(--bg-secondary-color);
     color: var(--text-primary-color);
-    border: var(--line-weight) solid #E0E0E0;
+    border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
     padding: 1.5rem !important; /* Larger structural car box columns layout area padding */
     font-family: "Header", sans-serif;
     font-size: 1.3rem !important; /* Increased font sizing baseline configuration */
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 table.compare th:first-child {
@@ -548,7 +561,7 @@ table.compare th:first-child {
 table.compare td {
     padding: 1.25rem 1.5rem !important; /* High breathing space vertical separation margins */
     background-color: var(--bg-secondary-color);
-    border: var(--line-weight) solid #E0E0E0;
+    border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
     font-size: 1.2rem !important; /* Increased dimension variables text scale */
     text-align: center;
@@ -574,7 +587,7 @@ footer {
     width: 100vw;
     color: var(--text-secondary-color);
     background-color: var(--bg-secondary-color);
-    border-top: var(--line-weight) solid #E0E0E0;
+    border-top: var(--line-weight) solid #e0e0e0;
     font-family: "Text-Secondary", monospace;
 }
 footer a {
@@ -608,6 +621,10 @@ footer .container {
     }
     .card figcaption p {
         font-size: 0.85rem !important;
+    }
+
+    .dashboard {
+        flex-direction: column;
     }
 }
 
@@ -649,7 +666,7 @@ footer .container {
     header nav a {
         width: 100%;
         text-align: center;
-        border-bottom: 1.5px solid #E0E0E0;
+        border-bottom: 1.5px solid #e0e0e0;
         line-height: 60px;
         padding: 0;
         background-color: var(--bg-secondary-color);

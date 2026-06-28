@@ -9,12 +9,15 @@ import (
 func (s *Server) HandleHome(w http.ResponseWriter, r *http.Request) {
 	var recommendations []*data.Car
 
+	s.mutex.RLock()
+	allData := s.cache
+	s.mutex.RUnlock()
+
 	// Check for preference cookie
 	cookie, err := r.Cookie("pref_category")
 	if err == nil {
 		if catID, err := strconv.Atoi(cookie.Value); err == nil {
-			s.mutex.RLock()
-			for _, car := range s.cache.AllCars {
+			for _, car := range allData.AllCars {
 				if car.CategoryID == catID {
 					recommendations = append(recommendations, car)
 					if len(recommendations) >= 3 {
@@ -22,19 +25,20 @@ func (s *Server) HandleHome(w http.ResponseWriter, r *http.Request) {
 					}
 				}
 			}
-			s.mutex.RUnlock()
 		}
 	}
 
 	d := struct {
 		data.PageStatus
 		Recommendations []*data.Car
+		Data            data.Data
 	}{
 		PageStatus: data.PageStatus{
 			StatusCode: http.StatusOK,
 			StatusText: http.StatusText(http.StatusOK),
 		},
 		Recommendations: recommendations,
+		Data:            allData,
 	}
 
 	s.RenderPage(w, "home", d)
