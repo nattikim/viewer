@@ -19,18 +19,6 @@ func main() {
 
 	go s.UpdateCache()
 
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("GET /", s.HandleHome)
-
-	mux.HandleFunc("GET /cars", s.HandleCars)
-	mux.HandleFunc("GET /cars/{id}", s.HandleCar)
-
-	mux.HandleFunc("GET /compare", s.HandleCompare)
-	mux.HandleFunc("GET /favorites", s.HandleFavorites)
-
-	mux.Handle("GET /static/", http.FileServer(http.Dir("internal/ui")))
-
 	log.Println("Server is running on http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	log.Fatal(http.ListenAndServe(":8080", s.Router()))
 }
