@@ -7,6 +7,11 @@ import (
 )
 
 func (s *Server) HandleHome(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.Redirect(w, r, "/", http.StatusMovedPermanently)
+		return
+	}
+
 	var recommendations []*data.Car
 
 	s.mutex.RLock()
