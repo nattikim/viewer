@@ -2,6 +2,7 @@ package server
 
 import (
 	"cars-viewer/internal/data"
+	"html/template"
 	"net/http"
 	"sort"
 	"strconv"
@@ -135,7 +136,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		NextPage                                        int
 		HasPrev                                         bool
 		HasNext                                         bool
-		BaseQuery                                       string
+		BaseQuery                                       template.URL
 		TotalCars                                       int
 	}{
 		PageStatus:   data.PageStatus{StatusCode: http.StatusOK, StatusText: "OK"},
@@ -146,7 +147,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		CurrentPage: page, TotalPages: totalPages,
 		PrevPage: page - 1, NextPage: page + 1,
 		HasPrev: page > 1, HasNext: page < totalPages,
-		BaseQuery: baseQuery, TotalCars: totalCars,
+		BaseQuery: template.URL(baseQuery), TotalCars: totalCars,
 	}
 	s.RenderPage(w, "cars", d)
 }
