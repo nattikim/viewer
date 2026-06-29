@@ -427,7 +427,7 @@ main .card.image figure {
 main .card.image figure img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important; /* Crops image cleanly within aspect-ratio bounds */
+    object-fit: cover !important;
     display: block;
 }
 
@@ -489,7 +489,7 @@ main .card.image figure figcaption {
     width: 100%;
     height: 100%;
     padding: var(--spacing);
-    /* Made colorful: semi-transparent high-quality ice blue tint gradient overlay */
+
     background: linear-gradient(
         180deg,
         rgba(232, 240, 254, 0.6) 0%,
@@ -515,9 +515,8 @@ main .card.image figure figcaption p {
     font-size: 1.1rem;
 }
 
-/* HOVER FEEDBACK EFFECT: Darkens the caption backdrop drastically and elevates the card depth */
+
 main .grid .card.image:hover {
-    transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
@@ -530,11 +529,11 @@ main .grid .card.image:hover figure figcaption {
 }
 
 main .grid .card.image:hover figure figcaption h4.car {
-    color: #3399ff; /* Brighter legible variant against the darker background */
+    color: #3399ff;
 }
 
 main .grid .card.image:hover figure figcaption p {
-    color: #e8f0fe; /* Crisp contrast color for text label descriptors */
+    color: #e8f0fe;
 }
 
 .pagination {
@@ -564,19 +563,28 @@ main.car .grid {
     align-items: flex-start;
 }
 
-/* Split Ratio - 55% Media Showcase Area / 45% Specifications Table Block */
 main.car .grid .card.image {
     flex: 0 0 calc(55% - (var(--spacing) / 2)) !important;
     width: calc(55% - (var(--spacing) / 2)) !important;
     max-width: 55% !important;
-    min-width: 0; /* Anti-collapse baseline anchor */
+    min-width: 0;
+}
+
+main.car .grid .card.image:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+main.car .grid .card.image:hover figure figcaption {
+    background: none !important;
 }
 
 main.car .grid .card.specs {
     flex: 0 0 calc(45% - (var(--spacing) / 2)) !important;
     width: calc(45% - (var(--spacing) / 2)) !important;
     max-width: 45% !important;
-    min-width: 0; /* Defends against structural image squeezing layout anomalies */
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
@@ -598,7 +606,7 @@ main.car .card.specs dl {
     display: grid;
     grid-template-columns: 120px 1fr;
     gap: 0.8rem;
-    margin-bottom: 4rem; /* Safe margins allocation for absolute buttons controls overlay */
+    margin-bottom: 4rem;
 }
 
 main.car .card.specs dt {
@@ -649,7 +657,7 @@ table.compare {
     border-collapse: separate;
     border-spacing: var(
         --spacing
-    ); /* Generates spacious extra margins across columns for ultimate readability */
+    );
     margin-top: 1rem;
 }
 
@@ -658,9 +666,9 @@ table.compare th {
     color: var(--text-primary-color);
     border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
-    padding: 1.5rem !important; /* Larger structural car box columns layout area padding */
+    padding: 1.5rem !important;
     font-family: "Header", sans-serif;
-    font-size: 1.3rem !important; /* Increased font sizing baseline configuration */
+    font-size: 1.3rem !important;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
@@ -674,11 +682,11 @@ table.compare th:first-child {
 }
 
 table.compare td {
-    padding: 1.25rem 1.5rem !important; /* High breathing space vertical separation margins */
+    padding: 1.25rem 1.5rem !important;
     background-color: var(--bg-secondary-color);
     border: var(--line-weight) solid #e0e0e0;
     border-radius: 6px;
-    font-size: 1.2rem !important; /* Increased dimension variables text scale */
+    font-size: 1.2rem !important;
     text-align: center;
 }
 
