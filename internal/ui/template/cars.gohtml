@@ -54,7 +54,11 @@
             <p class="results-count" style="margin: 1rem 0; font-weight: bold; color: var(--text-secondary-color);">
                 Cars matching your criteria:
             </p>
-        {{end}}
+            {{else}}
+            <p class="results-count" style="margin: 1rem 0; font-weight: bold; color: var(--text-secondary-color);">
+                No cars matching your criteria
+            </p>
+            {{end}}
 
         <section class="grid">
             {{range $car := .FilteredCars}}
