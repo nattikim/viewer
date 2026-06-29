@@ -37,7 +37,7 @@
                 <div class="card">
                     <h4>
                         Newest Model*:
-                        <a href="/cars?model={{.Data.NewestModel.ID}}"
+                        <a href="/cars/{{.Data.NewestModel.ID}}"
                             >{{.Data.NewestModel.Name}}
                             {{.Data.NewestModel.Year}}</a
                         >
@@ -47,7 +47,7 @@
                 <div class="card models">
                     <h4>
                         Oldest Model*:
-                        <a href="/cars?model={{.Data.OldestModel.ID}}"
+                        <a href="/cars/{{.Data.OldestModel.ID}}"
                             >{{.Data.OldestModel.Name}}
                             {{.Data.OldestModel.Year}}</a
                         >
