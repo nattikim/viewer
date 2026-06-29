@@ -20,6 +20,7 @@ func (s *Server) HandleCar(w http.ResponseWriter, r *http.Request) {
 	s.mutex.RLock()
 	car, ok := s.cache.CarByID[id]
 	if !ok {
+		s.mutex.RUnlock()
 		s.RenderPage(w, "error", data.PageStatus{
 			StatusCode: http.StatusNotFound,
 			StatusText: "Car not found",
