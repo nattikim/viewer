@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+// HandleFavorites renders the user's list of favorite cars. 
+// It reads requested IDs from the URL or falls back to the user's cookie to maintain persistent state.
 func (s *Server) HandleFavorites(w http.ResponseWriter, r *http.Request) {
 	idsParam := r.URL.Query().Get("ids")
 

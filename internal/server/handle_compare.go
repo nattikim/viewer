@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+// HandleCompare renders a side-by-side comparison of up to 4 selected cars.
+// It retrieves the selected car IDs from the URL or local cookie state.
 func (s *Server) HandleCompare(w http.ResponseWriter, r *http.Request) {
 	idsParam := r.URL.Query().Get("ids")
 

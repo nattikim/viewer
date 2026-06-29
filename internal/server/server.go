@@ -7,6 +7,8 @@ import (
 	"sync"
 )
 
+// Server is the core HTTP server structure that holds the data cache,
+// a client to communicate with the Cars API, and pre-parsed HTML templates.
 type Server struct {
 	cache    data.Data
 	mutex    sync.RWMutex
@@ -14,8 +16,9 @@ type Server struct {
 	template map[string]*template.Template
 }
 
+// NewServer initializes the Server instance by parsing all required HTML templates
+// and initializing the external API client. Returns an error if template parsing fails.
 func NewServer() (*Server, error) {
-
 	templateNames := []string{"home", "error500", "error", "car", "cars", "compare", "favorites"}
 	tmpl := make(map[string]*template.Template)
 	var err error

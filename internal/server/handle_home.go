@@ -6,6 +6,8 @@ import (
 	"strconv"
 )
 
+// HandleHome serves the landing page. It displays global dataset statistics and 
+// generates personalized car recommendations based on the user's latest viewed category preference cookie.
 func (s *Server) HandleHome(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.Redirect(w, r, "/", http.StatusMovedPermanently)

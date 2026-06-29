@@ -5,6 +5,8 @@ import (
 	"sync"
 )
 
+// LoadCache asynchronously fetches data from the external Cars API (models, categories, and manufacturers),
+// maps them into a fully relational data structure, and safely stores them in the Server's memory cache.
 func (s *Server) LoadCache() error {
 	var allData data.Data
 	errChan := make(chan error, 3)

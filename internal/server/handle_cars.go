@@ -9,6 +9,8 @@ import (
 	"strings"
 )
 
+// HandleCars processes requests to the "/cars" endpoint. It performs advanced filtering
+// based on user queries (e.g. brand, category, year), applies pagination, and renders the results.
 func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
 	brandID := params.Get("brand")

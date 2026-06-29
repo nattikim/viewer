@@ -5,6 +5,8 @@ import (
 	"time"
 )
 
+// Client is an HTTP wrapper for interacting with the external Cars API.
+// It maintains endpoints for fetching models, categories, and manufacturers.
 type Client struct {
 	ImagesURL        string
 	modelsURL        string

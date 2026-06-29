@@ -1,5 +1,7 @@
 package data
 
+// Data holds the fully processed and relational dataset in memory.
+// It acts as the central caching layer for the application.
 type Data struct {
 	AllCars            []*Car
 	AllBrands          []*Brand
