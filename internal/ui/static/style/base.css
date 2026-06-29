@@ -77,6 +77,24 @@ header .container {
     max-width: var(--max-view-width);
 }
 
+header .container > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+header .container .logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    margin-right: 10px;
+}
+
+header .container h1 {
+    margin: 0;
+}
+
 header #menu-toggle {
     display: none;
 }
