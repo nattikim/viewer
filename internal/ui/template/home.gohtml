@@ -6,32 +6,35 @@
     </hgroup>
 
     <section class="stats">
-        <h3 style="margin-bottom: 0.5rem">Database Statistics</h3>
-        <div class="dashboard">
+        <div
+            style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.5rem;
+            "
+        >
+            <h3 style="margin: 0">Database Statistics</h3>
+            <button
+                id="toggle-dashboard"
+                style="
+                    height: auto;
+                    font-size: 1rem;
+                    border: none;
+                    cursor: pointer;
+                "
+                aria-label="Collapse"
+            >
+                ▲
+            </button>
+        </div>
+        <div class="dashboard" id="dashboard-content">
             <div class="column">
                 <div class="card models">
                     <h4>
                         Total Car Models:
                         <a href="/cars">{{.Data.AllCarsCount}}</a>
                     </h4>
-                </div>
-
-                <div class="card categories">
-                    <h4>Total Categories: {{.Data.AllCategoriesCount}}</h4>
-                    {{range .Data.AllCategories}}
-                    <div class="bar-wrapper">
-                        <div class="bar-label">
-                            <a href="/cars?category={{.ID}}">{{.Name}}</a>
-                            <span>cars: {{.CarsCount}}</span>
-                        </div>
-                        <div class="bar-container">
-                            <div
-                                class="bar-fill"
-                                style="width: {{.StatsPercentage}}%"
-                            ></div>
-                        </div>
-                    </div>
-                    {{end}}
                 </div>
 
                 <div class="card">
@@ -53,6 +56,24 @@
                         >
                     </h4>
                     <p>* or one of</p>
+                </div>
+
+                <div class="card categories">
+                    <h4>Total Categories: {{.Data.AllCategoriesCount}}</h4>
+                    {{range .Data.AllCategories}}
+                    <div class="bar-wrapper">
+                        <div class="bar-label">
+                            <a href="/cars?category={{.ID}}">{{.Name}}</a>
+                            <span>cars: {{.CarsCount}}</span>
+                        </div>
+                        <div class="bar-container">
+                            <div
+                                class="bar-fill"
+                                style="width: {{.StatsPercentage}}%"
+                            ></div>
+                        </div>
+                    </div>
+                    {{end}}
                 </div>
             </div>
 
@@ -113,4 +134,25 @@
         {{end}}
     </section>
 </main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggleBtn = document.getElementById("toggle-dashboard");
+        const dashboard = document.getElementById("dashboard-content");
+
+        if (toggleBtn && dashboard) {
+            toggleBtn.addEventListener("click", () => {
+                if (dashboard.style.display === "none") {
+                    dashboard.style.display = "";
+                    toggleBtn.textContent = "▲";
+                    toggleBtn.setAttribute("aria-label", "Collapse");
+                } else {
+                    dashboard.style.display = "none";
+                    toggleBtn.textContent = "▼";
+                    toggleBtn.setAttribute("aria-label", "Expand");
+                }
+            });
+        }
+    });
+</script>
 {{end}}
