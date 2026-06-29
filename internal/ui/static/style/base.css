@@ -519,6 +519,27 @@ main .grid .card.image:hover figure figcaption p {
     color: #e8f0fe; /* Crisp contrast color for text label descriptors */
 }
 
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: self-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.pagination .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.page-info {
+    color: var(--text-primary-color);
+}
+
 /* ===================== SINGLE CAR SPECIFICATION PROFILE DETAILS SHEET ===================== */
 
 main.car .grid {

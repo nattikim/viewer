@@ -18,6 +18,8 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 	drivetrain := params.Get("drivetrain")
 
 	s.mutex.RLock()
+	allCategories := s.cache.AllCategories
+
 	var matchedCars []*data.Car
 	drivetrainMap := make(map[string]bool)
 	usedCategoryIDs := make(map[int]bool) // Track used categories
@@ -81,20 +83,43 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		return years[i] > years[j]
 	})
 
-	// Filter categories to only those that have cars
-	var activeCategories []*data.Category
-	for _, cat := range s.cache.AllCategories {
-		if usedCategoryIDs[cat.ID] {
-			activeCategories = append(activeCategories, cat)
-		}
-	}
-
 	// Prepare unique drivetrains
 	var drivetrains []string
 	for k := range drivetrainMap {
 		drivetrains = append(drivetrains, k)
 	}
 	sort.Strings(drivetrains)
+
+	pageStr := params.Get("page")
+	page := 1
+	if p, err := strconv.Atoi(pageStr); err == nil && p > 0 {
+		page = p
+	}
+	limit := 9
+
+	totalCars := len(matchedCars)
+	totalPages := (totalCars + limit - 1) / limit
+	if totalPages == 0 {
+		totalPages = 1
+	}
+	if page > totalPages {
+		page = totalPages
+	}
+
+	startIndex := (page - 1) * limit
+	endIndex := startIndex + limit
+	if endIndex > totalCars {
+		endIndex = totalCars
+	}
+
+	var pagedCars []*data.Car
+	if startIndex < totalCars {
+		pagedCars = matchedCars[startIndex:endIndex]
+	}
+
+	q := params
+	q.Del("page")
+	baseQuery := q.Encode()
 
 	d := struct {
 		data.PageStatus
@@ -104,12 +129,24 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		Categories                                      []*data.Category
 		Drivetrains                                     []string
 		YearList                                        []int
+		CurrentPage                                     int
+		TotalPages                                      int
+		PrevPage                                        int
+		NextPage                                        int
+		HasPrev                                         bool
+		HasNext                                         bool
+		BaseQuery                                       string
+		TotalCars                                       int
 	}{
 		PageStatus:   data.PageStatus{StatusCode: http.StatusOK, StatusText: "OK"},
-		FilteredCars: matchedCars,
+		FilteredCars: pagedCars,
 		Brand:        brandID, Category: catID, YearFrom: yearFrom, YearTo: yearTo, Trans: trans, Drive: drivetrain,
-		Brands: s.cache.AllBrands, Categories: activeCategories, Drivetrains: drivetrains,
-		YearList: years,
+		Brands: s.cache.AllBrands, Categories: allCategories, Drivetrains: drivetrains,
+		YearList:    years,
+		CurrentPage: page, TotalPages: totalPages,
+		PrevPage: page - 1, NextPage: page + 1,
+		HasPrev: page > 1, HasNext: page < totalPages,
+		BaseQuery: baseQuery, TotalCars: totalCars,
 	}
 	s.RenderPage(w, "cars", d)
 }
