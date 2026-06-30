@@ -3,6 +3,8 @@
         <hgroup class="hero">
             <h2>ALL CARS</h2>
             <form method="GET" action="/cars" class="filter-form">
+                <input type="text" name="q" placeholder="Search cars (e.g. Corolla)..." value="{{.Search}}">
+
                 <select name="brand">
                     <option value="">All Brands</option>
                     {{range .Brands}}<option value="{{.ID}}" {{if eq (printf "%d" .ID) $.Brand}}selected{{end}}>{{.Name}}</option>{{end}}
@@ -41,11 +43,10 @@
                 <div class="form-actions" style="display: flex; gap: 0.5rem; align-items: center;">
                     <button type="submit" class="filter-btn">Filter</button>
 
-                    {{if or .Brand .Category .YearFrom .YearTo .Trans .Drive}}
+                    {{if or .Brand .Category .YearFrom .YearTo .Trans .Drive .Search}}
                         <a href="/cars" class="reset-btn" >Reset</a>
                     {{end}}
                 </div>
-
             </form>
         </hgroup>
 

@@ -19,6 +19,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 	yearTo := params.Get("year_to")
 	trans := strings.ToLower(params.Get("transmission"))
 	drivetrain := params.Get("drivetrain")
+	searchQuery := strings.TrimSpace(params.Get("q"))
 
 	s.mutex.RLock()
 	allCategories := s.cache.AllCategories
@@ -37,6 +38,28 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 
 		if car.Year > 0 {
 			yearMap[car.Year] = true
+		}
+
+		// Tokenized Multi-word Search Bar Matching Logic
+		if searchQuery != "" {
+			brandName := ""
+			if b, ok := s.cache.BrandByID[car.BrandID]; ok {
+				brandName = b.Name
+			}
+			// Combine fields to ensure matches against either brand or model name fragments
+			searchTarget := strings.ToLower(car.Name + " " + brandName)
+			tokens := strings.Fields(strings.ToLower(searchQuery))
+			matchesAll := true
+
+			for _, token := range tokens {
+				if !strings.Contains(searchTarget, token) {
+					matchesAll = false
+					break
+				}
+			}
+			if !matchesAll {
+				continue
+			}
 		}
 
 		// Filtering logic
@@ -128,6 +151,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		data.PageStatus
 		FilteredCars                                    []*data.Car
 		Brand, Category, YearFrom, YearTo, Trans, Drive string
+		Search                                          string
 		Brands                                          []*data.Brand
 		Categories                                      []*data.Category
 		Drivetrains                                     []string
@@ -144,6 +168,7 @@ func (s *Server) HandleCars(w http.ResponseWriter, r *http.Request) {
 		PageStatus:   data.PageStatus{StatusCode: http.StatusOK, StatusText: "OK"},
 		FilteredCars: pagedCars,
 		Brand:        brandID, Category: catID, YearFrom: yearFrom, YearTo: yearTo, Trans: trans, Drive: drivetrain,
+		Search: searchQuery,
 		Brands: s.cache.AllBrands, Categories: allCategories, Drivetrains: drivetrains,
 		YearList:    years,
 		CurrentPage: page, TotalPages: totalPages,
