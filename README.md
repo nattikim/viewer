@@ -32,6 +32,8 @@ go build ./cmd/cars-viewer
 ./cars-viewer
 ```
 
+and browse to `http://localhost:8080`
+
 ## Features
 
 - **Concurrent API Fetching**: Connects with the Cars API asynchronously using Go routines, channels and WaitGroups to load models, manufacturers, and categories concurrently.
