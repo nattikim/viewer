@@ -312,7 +312,7 @@ header h1 {
 
 .filter-form {
     display: grid;
-    grid-template-columns: repeat(6, 1fr) auto;
+    grid-template-columns: repeat(7, 1fr) auto;
     gap: 0.8rem;
     margin-bottom: 2rem;
     width: 100%;
