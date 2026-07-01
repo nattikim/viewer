@@ -6,7 +6,17 @@ Authors: [Natalia Kim](https://gitea.kood.tech/natkim) and [Ruslan Aleev](https:
 
 _Note: Port `8080` is reserved for the web server. The API must run on port `3000`._
 
-## Installation
+## Installation & Setup
+
+### 1. External Cars API
+
+This web application requires the external Cars API to function.
+
+1. [Download the API (.zip) here](https://intra.hive.fi/api/file?gitpath=content/coding-fundamentals/coding-fundamentals-go/cars/viewer/_config/resources/api.zip)
+2. Extract the archive and start the API server according to its internal instructions.
+3. **CRITICAL**: Ensure the API is running on `http://localhost:3000`.
+
+### 2. Web Server
 
 You need Go version 1.26.2 or higher.
 
