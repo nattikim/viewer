@@ -14,7 +14,7 @@ func (s *Server) LoadCache() error {
 	go func() {
 		cars, err := s.carsAPI.FetchModels()
 		if err == nil {
-			allData.AllCars, allData.CarByID, allData.NewestModel, allData.OldestModel = data.BuildCarData(cars, s.carsAPI.ImagesURL)
+			allData.AllCars, allData.CarByID, allData.NewestModel, allData.OldestModel, err = data.BuildCarData(cars, s.carsAPI.ImagesURL)
 		}
 		errChan <- err
 	}()
