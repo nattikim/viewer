@@ -1,6 +1,7 @@
 package server
 
 import (
+	"log"
 	"net/http"
 )
 
@@ -17,5 +18,19 @@ func (s *Server) Router() http.Handler {
 	// Serve static files
 	mux.Handle("GET /static/", http.FileServer(http.Dir("internal/ui")))
 
-	return mux
+	return s.recoverMiddleware(mux)
+}
+
+// recoverMiddleware catches a panic and serves 500 error page
+func (s *Server) recoverMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if err := recover(); err != nil {
+				log.Println("CRITICAL PANIC RECOVERED:", err)
+				w.WriteHeader(http.StatusInternalServerError)
+				s.template["error500"].ExecuteTemplate(w, "layout", nil)
+			}
+		}()
+		next.ServeHTTP(w, r)
+	})
 }
